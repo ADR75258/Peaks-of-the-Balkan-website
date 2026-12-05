@@ -140,7 +140,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 <footer class="band"><div class="wrap">GPX berekend met BRouter op OpenStreetMap-data, © OpenStreetMap-bijdragers (ODbL); geen officiële tracks. Prijzen uit bronnen van 2026, tenzij anders vermeld. Dezelfde bestanden staan ook in de Drive-map <a href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">Peaks of the Balkans 2027</a>.</div></footer>
 <script>
 {
-const DIRS=['etappe-1-valbona-cerem','etappe-2-cerem-doberdol','etappe-3-doberdol-milishevc','etappe-4-milishevc-babino-polje','etappe-5-babino-polje-plav','etappe-6-plav-vusanje','vervoer','border-permit','paklijst','trainingsplan','reisplan'];
+const DIRS=['etappe-1-valbona-cerem','etappe-2-cerem-doberdol','etappe-3-doberdol-milishevc','etappe-4-milishevc-babino-polje','etappe-5-babino-polje-plav','etappe-6-plav-vusanje','vervoer','border-permit','paklijst','trainingsplan','reisplan','albanie'];
 const COL={Officieel:'var(--red)',Noodweer:'var(--slate)',Panoramisch:'var(--ink)'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl=(x,d=0)=>x.toLocaleString('nl-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -442,7 +442,7 @@ const SKY=document.querySelector('.sky');
 function show(){
   const h=location.hash.slice(1),i=info[h];draws.length=1;
   const v=document.getElementById('view');document.querySelector('header').after(SKY);document.querySelector('header .sub').hidden=!h;
-  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${i.html}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
+  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='albanie'?`<h2 class="t">${esc(i.titel)}</h2><div class="doc">${i.html}</div>`:h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${i.html}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
   if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);if(!h)animInit();const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
   if(i&&window.scrollY>400)document.querySelector('main').scrollIntoView();
 }
