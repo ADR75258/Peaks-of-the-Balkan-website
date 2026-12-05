@@ -108,7 +108,9 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .src{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap;background:var(--pine2)}
 footer{font-size:13px;color:var(--mut)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}nav{position:static;display:flex;overflow-x:auto;gap:4px;padding:6px}nav h2,.files{display:none}.dir{flex:none}.grp,.sub{display:flex;gap:4px;flex:none}.sub{margin:0;padding:0 0 0 4px}.sub[hidden]{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
+.mbtn{display:none}
+/* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:60px 0 0;z-index:20;border:0;border-radius:0;padding:12px 16px 32px;overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
@@ -119,6 +121,7 @@ footer{font-size:13px;color:var(--mut)}
 </div></header>
 <div class="sky"><div class="fig" id="sky"><svg aria-label="Hoogteprofiel van de zes officiële etappes"></svg></div></div>
 <div class="band"><main class="wrap">
+<button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tree"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="mcur">Etappes</span><i id="mlab">Menu</i></button>
 <nav id="tree" aria-label="Mappen"></nav>
 <section id="view" aria-live="polite"><p class="note">Laden…</p></section>
 </main></div>
@@ -148,6 +151,7 @@ function tree(cur){
   const el=document.getElementById('tree');
   el.innerHTML='<h2>Mappen</h2>'+`<div class="grp"><div class="grow"><a class="dir" href="#kaart"${cur==''?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3l6-2 6 2 6-2v12l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Etappes</a><button type="button" class="tog" aria-expanded="${etOpen}" aria-controls="etsub" aria-label="Etappes ${etOpen?'inklappen':'uitklappen'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="sub" id="etsub"${etOpen?'':' hidden'}>${st.map(item).join('')}</div></div>`+rest.map(item).join('')+`<a class="dir" href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">${folderIcon}Google Drive ↗</a>`;
   el.querySelector('.tog').onclick=()=>{etOpen=!etOpen;tree(cur)};
+  const ci=info[cur];document.getElementById('mcur').textContent=!ci?'Etappes':ci.nr?'Etappe '+ci.nr+' · '+ci.titel:ci.titel;
   el.querySelector('.grow a').onclick=()=>{etOpen=true};
 }
 function sky(){
@@ -346,6 +350,11 @@ function show(){
       (info[d].varianten||[]).forEach(v=>{trk[d+'/'+v.file]=parse(v.punten||[])})}));
   }catch(e){document.getElementById('view').innerHTML='<p>Kon niet alle bestanden laden.</p>';return}
   sky();show();addEventListener('hashchange',show);
+  const mb=document.getElementById('mbtn'),mn=document.querySelector('main');
+  const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.getElementById('mlab').textContent=o?'Sluiten':'Menu';document.body.style.overflow=o?'hidden':''};
+  mb.onclick=()=>menu(!mn.classList.contains('open'));
+  document.getElementById('tree').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+  addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
   fetch('overzicht.json').then(r=>r.json()).then(o=>{OV=o;draws.forEach(f=>f())}).catch(()=>{});
   fetch('kaart-water.json').then(r=>r.json()).then(w=>{water=w;draws.forEach(f=>f())}).catch(()=>{});
 })();
