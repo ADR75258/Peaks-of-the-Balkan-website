@@ -7,3 +7,5 @@ Bron van https://peaks-of-the-balkan-2027.netlify.app (installeerbare, offline P
 - Overige scripts: `mktopo.py`/`mkosm.py`/`water.py` (kaarten), `mktraining.py` (trainingsplan), `mkdrive.py` (Google Drive-kopieën).
 
 Lokaal bouwen: `pip install Pillow && python3 scripts/mksite.py site dist`
+
+Werkwijze: pas bestanden in `site/` aan en push naar `main`; Netlify bouwt en publiceert dan automatisch.
