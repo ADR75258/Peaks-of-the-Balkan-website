@@ -114,11 +114,9 @@ footer{font-size:13px;color:var(--mut)}
 .cd i,.clg i{font-style:normal;font-size:11px;font-weight:700;line-height:1.35;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}i.k{background:var(--pine2);color:var(--ink)}i.r{background:var(--line);color:var(--ink)}
 .clg{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:14px}.clg span{display:flex;gap:6px;align-items:center}.cdet{margin-top:8px}.cdet:empty{display:none}.cdet p{margin:4px 0}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:24px;align-items:center}.hero img{width:100%;height:auto}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}.btns a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:22px;background:var(--pine);color:var(--bg);text-decoration:none;font-weight:700}.btns a.alt{background:none;color:var(--ink);border:1.5px solid var(--pine)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 6px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.revs blockquote{margin:0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;background:var(--card);padding:14px 16px}.revs .st{color:var(--red);letter-spacing:2px}.revs footer{margin-top:8px}
-@media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:180px;order:-1}.gal{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.gal{grid-template-columns:minmax(0,1fr)}}
 #view .sky{padding:0;background:none;margin:22px 0 8px}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
@@ -341,11 +339,9 @@ function totals(){
   <p class="note">Berekend uit de GPX-bestanden. Hoogtemeters uit GPX liggen meestal 10–20% boven de gepubliceerde cijfers.</p>`;
 }
 function start(){
-  return `<div class="hero"><div><h2 class="t">Peaks of the Balkans · 13e editie</h2>
+  return `<h2 class="t">Peaks of the Balkans · 13e editie</h2>
   <p class="lead">De Peaks of the Balkans is een wandelroute van ongeveer 190 km door de Prokletije, de "Vervloekte Bergen" op de grens van Albanië, Kosovo en Montenegro. Sinds 2012 verbindt het pad afgelegen herdersdorpen, zomeralmen en passen boven de 2.000 m, met overnachtingen in eenvoudige familieguesthouses. Je steekt meerdere keren een landsgrens over midden in de bergen, met een grensvergunning op zak.</p>
   <p class="lead">Wij lopen van 2 tot 10 september 2027 zes etappes, van Valbona tot Vusanje: ruim 100 km en meer dan 9.000 hoogtemeters, met elke avond een warme maaltijd en een bed bij een gastgezin.</p>
-  <div class="btns"><a href="#kaart">Bekijk de etappes</a><a class="alt" href="#reisplan">Reisplan</a><a class="alt" href="#trainingsplan">Trainingsplan</a><a class="alt" href="#paklijst">Paklijst</a></div></div>
-  <img src="logo.png" alt="Logo Peaks of the Balkans, 13e editie"></div>
   <div id="skyhere"></div>
   <h3>Beelden van de route</h3>
   <div class="gal"><figure><img src="overzicht.jpg" alt="Reliëfkaart van de hele route" loading="lazy"><figcaption>De hele route op de reliëfkaart</figcaption></figure><figure><img src="etappe-3-doberdol-milishevc/topo.jpg" alt="Reliëfkaart etappe 3" loading="lazy"><figcaption>Etappe 3: over de grenskam naar Kosovo</figcaption></figure><figure><img src="etappe-6-plav-vusanje/topo.jpg" alt="Reliëfkaart etappe 6" loading="lazy"><figcaption>Etappe 6: Plav – Vusanje</figcaption></figure></div>
