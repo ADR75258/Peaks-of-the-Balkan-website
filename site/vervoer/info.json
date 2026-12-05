@@ -1,0 +1,163 @@
+{
+ "map": "vervoer",
+ "titel": "Vervoer",
+ "intro": "Zonder Komani-ferry rijd je op de dag van aankomst rechtstreeks van de luchthaven van Tirana naar Valbona, ±5 uur. Een nacht in Shkodër is daarvoor niet meer nodig. Je hebt wel een vlucht nodig die rond de middag landt. Terug vlieg je op vrijdag 10 september vanuit Tirana; do 9 september is een reservedag. De dienstregeling voor september 2027 is nog niet te boeken en ik vond geen vliegprijzen.",
+ "vluchten": [
+  [
+   "Charleroi – Tirana",
+   "Ryanair, Wizz Air",
+   "±3 per dag",
+   "tussen 06:30 en 21:50, 2u30 vliegen",
+   "https://www.flightconnections.com/flights-from-crl-to-tia"
+  ],
+  [
+   "Eindhoven – Tirana",
+   "Ryanair, Wizz Air",
+   "dagelijks",
+   "o.a. 09:10–11:50, 10:15–12:45, 17:25–20:05",
+   "https://www.flightconnections.com/flights-from-ein-to-tia"
+  ],
+  [
+   "Zaventem – Tirana",
+   "TUI fly",
+   "2 per week",
+   "06:15–09:05",
+   "https://www.flightconnections.com/flights-from-bru-to-tia"
+  ],
+  [
+   "Tirana – Charleroi",
+   "Ryanair, Wizz Air",
+   "±3 per dag",
+   "tussen 05:55 en 20:15",
+   "https://www.flightconnections.com/flights-from-tia-to-crl"
+  ],
+  [
+   "Tirana – Eindhoven",
+   "Ryanair, Wizz Air",
+   "dagelijks",
+   "o.a. 14:20–17:00",
+   "https://www.flightconnections.com/flights-from-tia-to-ein"
+  ],
+  [
+   "Podgorica – Charleroi",
+   "Ryanair",
+   "2 per week",
+   "vroege ochtend",
+   "https://www.flightconnections.com/flights-from-crl-to-tgd"
+  ]
+ ],
+ "heen": [
+  [
+   "do 2 sep",
+   "Vlucht naar Tirana die ten laatste rond 12:00 landt (bv. Eindhoven 09:10–11:50, of een ochtendvlucht uit Charleroi)."
+  ],
+  [
+   "±12:30",
+   "Privé-minibus voor 10 van de luchthaven naar Valbona, ±5 uur via de snelweg naar Kukës, Prizren en Gjakova (Kosovo) en de Morina-pas terug naar Albanië. Dat zijn twee gewone grensposten: paspoort of identiteitskaart volstaat."
+  ],
+  [
+   "±18:00",
+   "Aankomst in Valbona, avondeten in het guesthouse."
+  ],
+  [
+   "prijs",
+   "Taxi Tirana–Valbona ±€200 per wagen voor 4 personen. Choose Balkans rijdt deur tot deur voor ±€25 p.p. vanaf 4 personen (+355 69 88 01 181). Vraag voor 10 een offerte voor één minibus, ook bij je guesthouse in Valbona."
+  ],
+  [
+   "openbaar vervoer",
+   "Bussen Tirana–Bajram Curri rijden tot ±14:00 (5–6 u, ±€10–16) en het busje naar Valbona vertrekt om ±14:00. Op de aankomstdag haal je dat niet, dus reken op een privé-minibus."
+  ]
+ ],
+ "terug": [
+  [
+   "do 9 sep",
+   "Reservedag. Was er onderweg geen slecht weer, dan rij je van Vusanje naar Shkodër (±3 u, schatting) en slaap je daar. Moest je een dag wachten, dan slaap je in Vusanje."
+  ],
+  [
+   "vr 10 sep",
+   "Van Shkodër naar luchthaven Tirana (±1,5 u), of vanuit Vusanje rechtstreeks (±4–4,5 u). Daarna een middag- of avondvlucht naar Charleroi of Eindhoven."
+  ],
+  [
+   "alternatief",
+   "Podgorica ligt op ±3 u van Vusanje, maar Ryanair vliegt er maar 2 keer per week en vroeg 's ochtends naar Charleroi."
+  ]
+ ],
+ "shkoder": {
+  "nacht": "do 9 sep (als de reservedag niet nodig is)",
+  "plaats": "Shkodër",
+  "opties": [
+   "InTown Guesthouse",
+   "Vila Sela",
+   "Hotel Aleks"
+  ],
+  "kamers": "5 kamers voor 10",
+  "prijs": "€26–29 p.p. met ontbijt; diner in de stad ±€15",
+  "boeken": "op Booking.com",
+  "online": [
+   {
+    "naam": "InTown Guesthouse",
+    "bron": "Booking.com",
+    "groep": 261,
+    "score": "9,8 (2.192)",
+    "link": "https://www.booking.com/hotel/al/intown-guesthouse.html?checkin=2027-09-09&checkout=2027-09-10&no_rooms=5&group_adults=10",
+    "extra": "centrum"
+   },
+   {
+    "naam": "Vila Sela",
+    "bron": "Booking.com",
+    "groep": 270,
+    "score": "9,6 (1.392) · Tripadvisor 5,0/5 (20)",
+    "link": "https://www.booking.com/hotel/al/vila-sela-shkoder.html?checkin=2027-09-09&checkout=2027-09-10&no_rooms=5&group_adults=10",
+    "extra": "luchthavenshuttle (toeslag)"
+   },
+   {
+    "naam": "Hotel Aleks",
+    "bron": "Booking.com",
+    "groep": 285,
+    "score": "9,3 (384)",
+    "link": "https://www.booking.com/hotel/al/aleks-shkoder.html?checkin=2027-09-09&checkout=2027-09-10&no_rooms=5&group_adults=10",
+    "extra": "luchthavenshuttle (toeslag)"
+   },
+   {
+    "naam": "Hotel Shpija e Gjyshit",
+    "bron": "Booking.com",
+    "groep": 320,
+    "score": "9,2 (849)",
+    "link": "https://www.booking.com/hotel/al/shpija-e-gjyshit.html?checkin=2027-09-09&checkout=2027-09-10&no_rooms=5&group_adults=10",
+    "extra": "zwembad, restaurant"
+   },
+   {
+    "naam": "CityCenterHotel",
+    "bron": "Tripadvisor",
+    "groep": null,
+    "score": "Tripadvisor 4,7/5 (21)",
+    "link": "https://www.tripadvisor.com/Hotel_Review-g303166-d21956083-Reviews-CityCenterHotel-Shkoder_Shkoder_County.html",
+    "extra": "$244 voor 5 kamers"
+   },
+   {
+    "naam": "Çoçja Boutique Hotel",
+    "bron": "Booking.com",
+    "groep": 438,
+    "score": "9,6 (1.764) · Tripadvisor 4,5/5 (45)",
+    "link": "https://www.booking.com/hotel/al/cocja-boutique.html?checkin=2027-09-09&checkout=2027-09-10&no_rooms=5&group_adults=10",
+    "extra": "centrum, restaurant"
+   }
+  ],
+  "online_datum": "2027-09-09"
+ },
+ "todo": [
+  "Vluchten boeken zodra de zomerdienstregeling 2027 open is; heen een vlucht die rond de middag landt op do 2 sep, terug vr 10 sep",
+  "Offerte vragen voor een minibus voor 10 van luchthaven Tirana naar Valbona op do 2 sep",
+  "Minibus Vusanje–Shkodër of Vusanje–luchthaven via het guesthouse regelen"
+ ],
+ "kosten": [
+  [
+   "Minibus luchthaven–Valbona, gedeeld door 10",
+   "±€25–60 p.p. (schatting)"
+  ],
+  [
+   "Minibus Vusanje–Shkodër–luchthaven, gedeeld door 10",
+   "±€25–40 p.p. (schatting)"
+  ]
+ ]
+}

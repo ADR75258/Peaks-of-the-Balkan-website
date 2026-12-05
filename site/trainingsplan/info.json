@@ -1,0 +1,549 @@
+{
+ "titel": "Trainingsplan",
+ "versie": 1,
+ "intro": "Van vr 1 januari tot het vertrek op do 2 september 2027: 35 weken. Elke week één lange wandeling in het weekend, twee keer cardio (fietsen of lopen) en kracht. Elke vierde week is een rustweek. De zwaarste etappe is 20,8 km en de grootste klim +1.215 m; tegen juni loop je dat twee dagen na elkaar.",
+ "doel": [
+  [
+   "Langste etappe",
+   "20,8 km (Babino Polje – Plav)"
+  ],
+  [
+   "Meeste klimmen",
+   "+1.215 m (Valbona – Çerem)"
+  ],
+  [
+   "Hele trail",
+   "±102 km, +9.400 m in 6 dagen"
+  ],
+  [
+   "Rugzak",
+   "alles zelf dragen, 6 dagen"
+  ]
+ ],
+ "fases": [
+  {
+   "naam": "Basis",
+   "weken": "week 1–9",
+   "doel": "Gewoonte opbouwen: elke week wandelen, rustige cardio en twee keer kracht."
+  },
+  {
+   "naam": "Opbouw",
+   "weken": "week 10–17",
+   "doel": "Langer wandelen met een lichte rugzak, de eerste hoogtemeters en intervallen."
+  },
+  {
+   "naam": "Specifiek",
+   "weken": "week 18–26",
+   "doel": "Etappes nabootsen: 20 km en meer met 1.000 hoogtemeters, twee dagen na elkaar."
+  },
+  {
+   "naam": "Piek",
+   "weken": "week 27–33",
+   "doel": "Meerdaagse tochten met volle rugzak; kracht op onderhoud."
+  },
+  {
+   "naam": "Afbouw",
+   "weken": "week 34–35",
+   "doel": "Minder volume zodat je fris vertrekt; blijf wel bewegen."
+  }
+ ],
+ "kracht": [
+  {
+   "schema": "A",
+   "oefeningen": [
+    "Squats (lichaamsgewicht → met gewicht)",
+    "Lunges voorwaarts en achterwaarts",
+    "Step-ups op een bank of trap",
+    "Kuitheffen op één been",
+    "Glute bridge",
+    "Plank en zijplank",
+    "Bird dog"
+   ]
+  },
+  {
+   "schema": "B",
+   "oefeningen": [
+    "Goblet squat of back squat",
+    "Roemeense deadlift",
+    "Step-ups met rugzak (8–10 kg)",
+    "Step-downs: traag naar beneden van een verhoging (sterk voor de afdalingen)",
+    "Bulgarian split squat",
+    "Kuitheffen met gewicht",
+    "Plank met beentil, Pallof press"
+   ]
+  },
+  {
+   "schema": "C",
+   "oefeningen": [
+    "Squat of split squat, zwaar maar weinig herhalingen",
+    "Step-downs met rugzak",
+    "Eén-been-deadlift",
+    "Kuitheffen",
+    "Core: plank, zijplank, dead bug"
+   ]
+  }
+ ],
+ "krachtUitleg": "Schema A: 3 reeksen van 12–15 herhalingen. Schema B: 3–4 reeksen van 8–10, zwaarder. Schema C: 2–3 reeksen van 6–8. Thuis kan met een rugzak vol flessen water.",
+ "tips": [
+  "Zone 2 = rustig tempo waarbij je nog volzinnen kan praten.",
+  "Woon je in Vlaanderen: trappen, een brug of een terril (zoals in Genk of Beringen) helpen voor hoogtemeters tussen de Ardennen-tochten door.",
+  "Bij pijn of een blessure: een week minder doen, niet doorduwen.",
+  "Plan de lange wandelingen samen met de groep; dan test je meteen tempo en pauzes."
+ ],
+ "weken": [
+  {
+   "nr": 1,
+   "van": "1 jan",
+   "tot": "3 jan",
+   "fase": "Basis",
+   "wandeling": "10 km, +150 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 48 min fietsen of 32 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": "Kick-off: plan een eerste groepswandeling in het weekend."
+  },
+  {
+   "nr": 2,
+   "van": "4 jan",
+   "tot": "10 jan",
+   "fase": "Basis",
+   "wandeling": "11 km, +190 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 51 min fietsen of 34 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": ""
+  },
+  {
+   "nr": 3,
+   "van": "11 jan",
+   "tot": "17 jan",
+   "fase": "Basis",
+   "wandeling": "12 km, +230 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 54 min fietsen of 36 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": ""
+  },
+  {
+   "nr": 4,
+   "van": "18 jan",
+   "tot": "24 jan",
+   "fase": "Basis",
+   "wandeling": "9 km, +190 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 57 min fietsen of 38 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 5,
+   "van": "25 jan",
+   "tot": "31 jan",
+   "fase": "Basis",
+   "wandeling": "13 km, +310 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 60 min fietsen of 40 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": ""
+  },
+  {
+   "nr": 6,
+   "van": "1 feb",
+   "tot": "7 feb",
+   "fase": "Basis",
+   "wandeling": "14 km, +350 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 63 min fietsen of 42 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": ""
+  },
+  {
+   "nr": 7,
+   "van": "8 feb",
+   "tot": "14 feb",
+   "fase": "Basis",
+   "wandeling": "14 km, +390 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 66 min fietsen of 44 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": "Test je wandelschoenen op een lange tocht; nieuwe schoenen nu inlopen."
+  },
+  {
+   "nr": 8,
+   "van": "15 feb",
+   "tot": "21 feb",
+   "fase": "Basis",
+   "wandeling": "11 km, +300 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 69 min fietsen of 46 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 9,
+   "van": "22 feb",
+   "tot": "28 feb",
+   "fase": "Basis",
+   "wandeling": "16 km, +470 m, dagrugzak (3–5 kg)",
+   "cardio": [
+    "Zone 2: 72 min fietsen of 48 min lopen",
+    "Vrij: zwemmen, fietsen of een extra wandeling van 1 u"
+   ],
+   "kracht": "2× schema A (30–40 min)",
+   "tip": ""
+  },
+  {
+   "nr": 10,
+   "van": "1 mrt",
+   "tot": "7 mrt",
+   "fase": "Opbouw",
+   "wandeling": "15 km, +400 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 90 min fietsen of 50 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 11,
+   "van": "8 mrt",
+   "tot": "14 mrt",
+   "fase": "Opbouw",
+   "wandeling": "16 km, +460 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 98 min fietsen of 53 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 12,
+   "van": "15 mrt",
+   "tot": "21 mrt",
+   "fase": "Opbouw",
+   "wandeling": "12 km, +360 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 106 min fietsen of 56 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": "Rustweek: minder volume, herstel. Eerste tocht in de Ardennen of de Hoge Venen voor echte hoogtemeters."
+  },
+  {
+   "nr": 13,
+   "van": "22 mrt",
+   "tot": "28 mrt",
+   "fase": "Opbouw",
+   "wandeling": "17 km, +580 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 114 min fietsen of 59 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 14,
+   "van": "29 mrt",
+   "tot": "4 apr",
+   "fase": "Opbouw",
+   "wandeling": "18 km, +640 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 122 min fietsen of 62 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 15,
+   "van": "5 apr",
+   "tot": "11 apr",
+   "fase": "Opbouw",
+   "wandeling": "19 km, +700 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 130 min fietsen of 65 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 16,
+   "van": "12 apr",
+   "tot": "18 apr",
+   "fase": "Opbouw",
+   "wandeling": "14 km, +530 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 138 min fietsen of 68 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 17,
+   "van": "19 apr",
+   "tot": "25 apr",
+   "fase": "Opbouw",
+   "wandeling": "21 km, +820 m, rugzak 6–8 kg",
+   "cardio": [
+    "Zone 2: 146 min fietsen of 71 min lopen",
+    "1× intervallen: 6×3 min stevig bergop of op de fiets, 2 min rustig ertussen"
+   ],
+   "kracht": "2× schema B (40–45 min)",
+   "tip": ""
+  },
+  {
+   "nr": 18,
+   "van": "26 apr",
+   "tot": "2 mei",
+   "fase": "Specifiek",
+   "wandeling": "Za 20 km, +800 m · zo 14 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 120 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 19,
+   "van": "3 mei",
+   "tot": "9 mei",
+   "fase": "Specifiek",
+   "wandeling": "14 km, +600 m, rugzak 8–10 kg",
+   "cardio": [
+    "Zone 2: 128 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 20,
+   "van": "10 mei",
+   "tot": "16 mei",
+   "fase": "Specifiek",
+   "wandeling": "Za 21 km, +900 m · zo 15 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 136 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": "Pinksterweekend 15–17 mei: 3 dagen achter elkaar wandelen in de Ardennen of Eifel."
+  },
+  {
+   "nr": 21,
+   "van": "17 mei",
+   "tot": "23 mei",
+   "fase": "Specifiek",
+   "wandeling": "Za 22 km, +950 m · zo 15 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 144 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 22,
+   "van": "24 mei",
+   "tot": "30 mei",
+   "fase": "Specifiek",
+   "wandeling": "Za 22 km, +1.000 m · zo 15 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 152 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 23,
+   "van": "31 mei",
+   "tot": "6 jun",
+   "fase": "Specifiek",
+   "wandeling": "Za 23 km, +1.050 m · zo 16 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 160 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 24,
+   "van": "7 jun",
+   "tot": "13 jun",
+   "fase": "Specifiek",
+   "wandeling": "17 km, +770 m, rugzak 8–10 kg",
+   "cardio": [
+    "Zone 2: 168 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": "Rustweek: minder volume, herstel. Draag de rugzak die je meeneemt en test de paklijst."
+  },
+  {
+   "nr": 25,
+   "van": "14 jun",
+   "tot": "20 jun",
+   "fase": "Specifiek",
+   "wandeling": "Za 24 km, +1.150 m · zo 17 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 176 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 26,
+   "van": "21 jun",
+   "tot": "27 jun",
+   "fase": "Specifiek",
+   "wandeling": "Za 25 km, +1.200 m · zo 18 km (rugzak 8–10 kg)",
+   "cardio": [
+    "Zone 2: 184 min fietsen of 60–75 min lopen",
+    "1× intervallen: 5×5 min bergop of trappen, 2 min rustig"
+   ],
+   "kracht": "2× schema B",
+   "tip": ""
+  },
+  {
+   "nr": 27,
+   "van": "28 jun",
+   "tot": "4 jul",
+   "fase": "Piek",
+   "wandeling": "Za 22 km, +1.100 m · zo 15 km (volle rugzak zoals op de trip)",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": ""
+  },
+  {
+   "nr": 28,
+   "van": "5 jul",
+   "tot": "11 jul",
+   "fase": "Piek",
+   "wandeling": "16 km, +790 m, volle rugzak zoals op de trip",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 29,
+   "van": "12 jul",
+   "tot": "18 jul",
+   "fase": "Piek",
+   "wandeling": "Za 23 km, +1.160 m · zo 16 km (volle rugzak zoals op de trip)",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": ""
+  },
+  {
+   "nr": 30,
+   "van": "19 jul",
+   "tot": "25 jul",
+   "fase": "Piek",
+   "wandeling": "Za 24 km, +1.190 m · zo 17 km (volle rugzak zoals op de trip)",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": "Nationale feestdag wo 21 juli: generale repetitie van 3–4 dagen in de Vogezen of de Alpen, met volle rugzak."
+  },
+  {
+   "nr": 31,
+   "van": "26 jul",
+   "tot": "1 aug",
+   "fase": "Piek",
+   "wandeling": "Za 24 km, +1.220 m · zo 17 km (volle rugzak zoals op de trip)",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": ""
+  },
+  {
+   "nr": 32,
+   "van": "2 aug",
+   "tot": "8 aug",
+   "fase": "Piek",
+   "wandeling": "17 km, +880 m, volle rugzak zoals op de trip",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": "Rustweek: minder volume, herstel."
+  },
+  {
+   "nr": 33,
+   "van": "9 aug",
+   "tot": "15 aug",
+   "fase": "Piek",
+   "wandeling": "Za 25 km, +1.280 m · zo 18 km (volle rugzak zoals op de trip)",
+   "cardio": [
+    "Zone 2: 2–3 u fietsen of 75 min lopen",
+    "1× korte intervallen: 8×1 min snel, 1 min rustig"
+   ],
+   "kracht": "1–2× schema C (30 min)",
+   "tip": "Laatste lange tocht; daarna niets nieuws meer proberen."
+  },
+  {
+   "nr": 34,
+   "van": "16 aug",
+   "tot": "22 aug",
+   "fase": "Afbouw",
+   "wandeling": "14 km, +500 m, volle rugzak, alles al ingepakt",
+   "cardio": [
+    "Zone 2: 60 min rustig fietsen of 30 min lopen",
+    "Eén korte, vlotte sessie om scherp te blijven"
+   ],
+   "kracht": "1× schema C, licht",
+   "tip": ""
+  },
+  {
+   "nr": 35,
+   "van": "23 aug",
+   "tot": "1 sep",
+   "fase": "Afbouw",
+   "wandeling": "8 km, +200 m, lichte dagrugzak",
+   "cardio": [
+    "Twee keer 30 min rustig bewegen; vertrek op do 2 sep"
+   ],
+   "kracht": "geen kracht meer",
+   "tip": "Vertrek do 2 sep. Rust, slaap goed en drink genoeg."
+  }
+ ]
+}

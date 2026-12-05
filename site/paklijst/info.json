@@ -1,0 +1,315 @@
+{
+ "titel": "Paklijst",
+ "versie": 2,
+ "intro": "Rugzaktocht zonder bagagevervoer: je draagt zes dagen alles zelf. Ontbijt, diner en lunchpakket krijg je in de guesthouses; je drinkbus voorzie je zelf. Vink af wat in je rugzak zit. Je vinkjes worden per persoon bewaard.",
+ "categorieen": [
+  {
+   "id": "documenten-en-geld",
+   "naam": "Documenten en geld",
+   "items": [
+    {
+     "id": "paspoort-of-identiteitskaart",
+     "naam": "Paspoort of identiteitskaart",
+     "tip": "geldig tot minstens 3 maanden na de reis"
+    },
+    {
+     "id": "kopie-paspoort-papier-en-op-je-telefoon",
+     "naam": "Kopie paspoort (papier en op je telefoon)",
+     "tip": ""
+    },
+    {
+     "id": "border-permits-geprint-en-digitaal",
+     "naam": "Border permits, geprint en digitaal",
+     "tip": "Albanië → Kosovo en Kosovo → Montenegro"
+    },
+    {
+     "id": "vliegtickets-en-boekingsbevestigingen",
+     "naam": "Vliegtickets en boekingsbevestigingen",
+     "tip": ""
+    },
+    {
+     "id": "reisverzekering-met-bergsport-en-repatri",
+     "naam": "Reisverzekering met bergsport en repatriëring",
+     "tip": "Albanië, Kosovo en Montenegro zijn geen EU: de Europese ziekteverzekeringskaart geldt er niet"
+    },
+    {
+     "id": "bankkaart",
+     "naam": "Bankkaart",
+     "tip": ""
+    },
+    {
+     "id": "cash-euro-en-wat-albanese-lek",
+     "naam": "Cash: euro en wat Albanese lek",
+     "tip": "in de bergdorpen kan je nergens pinnen; wel in Plav"
+    }
+   ]
+  },
+  {
+   "id": "rugzak",
+   "naam": "Rugzak",
+   "items": [
+    {
+     "id": "rugzak-3040-liter",
+     "naam": "Rugzak",
+     "tip": ""
+    },
+    {
+     "id": "regenhoes-voor-de-rugzak",
+     "naam": "Regenhoes voor de rugzak",
+     "tip": ""
+    },
+    {
+     "id": "drybags-of-plastic-zakken-voor-binnenin",
+     "naam": "Drybags of plastic zakken voor binnenin",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "kleding-aan-het-lijf-en-in-de-rugzak",
+   "naam": "Kleding aan het lijf en in de rugzak",
+   "items": [
+    {
+     "id": "ingelopen-wandelschoenen-met-goed-profie",
+     "naam": "Ingelopen wandelschoenen met goed profiel",
+     "tip": ""
+    },
+    {
+     "id": "wandelsokken-3-paar",
+     "naam": "Wandelsokken",
+     "tip": ""
+    },
+    {
+     "id": "ondergoed-3-stuks",
+     "naam": "Ondergoed",
+     "tip": ""
+    },
+    {
+     "id": "2-sneldrogende-t-shirts-synthetisch-of-m",
+     "naam": "2 sneldrogende T-shirts (synthetisch of merino)",
+     "tip": ""
+    },
+    {
+     "id": "wandelbroek-afritsbroek",
+     "naam": "Wandelbroek (afritsbroek)",
+     "tip": ""
+    },
+    {
+     "id": "fleece-of-andere-warme-tussenlaag",
+     "naam": "Fleece of andere warme tussenlaag",
+     "tip": "op de passen is het 's ochtends fris, rond 2.000 m"
+    },
+    {
+     "id": "licht-donsjasje-of-synthetische-jas",
+     "naam": "Licht donsjasje of synthetische jas",
+     "tip": "voor de avonden in de berghutten"
+    },
+    {
+     "id": "regenjas-waterdicht-met-kap",
+     "naam": "Regenjas (waterdicht, met kap)",
+     "tip": "onweer komt vaak 's namiddags"
+    },
+    {
+     "id": "regenbroek",
+     "naam": "Regenbroek",
+     "tip": ""
+    },
+    {
+     "id": "muts-en-dunne-handschoenen",
+     "naam": "Muts en dunne handschoenen",
+     "tip": ""
+    },
+    {
+     "id": "zonnepet-of-hoed",
+     "naam": "Zonnepet of hoed",
+     "tip": ""
+    },
+    {
+     "id": "buff-of-sjaal",
+     "naam": "Buff of sjaal",
+     "tip": ""
+    },
+    {
+     "id": "kleren-voor-s-avonds-en-om-in-te-slapen",
+     "naam": "Kleren voor 's avonds en om in te slapen",
+     "tip": ""
+    },
+    {
+     "id": "lichte-schoenen-of-slippers-voor-in-het-",
+     "naam": "Lichte schoenen of slippers voor in het guesthouse",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "eten-en-drinken",
+   "naam": "Eten en drinken",
+   "items": [
+    {
+     "id": "drinkbus-of-fles-samen-1-52-liter",
+     "naam": "Drinkbus of fles, samen 1,5–2 liter",
+     "tip": "zelf te voorzien; niet overal bronnen onderweg"
+    },
+    {
+     "id": "waterfilter-of-zuiveringstabletten",
+     "naam": "Waterfilter of zuiveringstabletten",
+     "tip": "voor bronnen en beken"
+    },
+    {
+     "id": "snacks-en-energierepen-voor-6-dagen",
+     "naam": "Snacks en energierepen voor 6 dagen",
+     "tip": ""
+    },
+    {
+     "id": "herbruikbaar-zakje-of-doosje-voor-het-lu",
+     "naam": "Herbruikbaar zakje of doosje voor het lunchpakket",
+     "tip": "het lunchpakket krijg je elke ochtend van het guesthouse"
+    }
+   ]
+  },
+  {
+   "id": "navigatie-en-veiligheid",
+   "naam": "Navigatie en veiligheid",
+   "items": [
+    {
+     "id": "telefoon-met-offline-kaarten-en-de-gpx-b",
+     "naam": "Telefoon met offline kaarten en de GPX-bestanden",
+     "tip": "bv. in Komoot, Gaia of OsmAnd; vaak geen bereik"
+    },
+    {
+     "id": "sporthorloge-met-gpx",
+     "naam": "Sporthorloge",
+     "tip": "met de GPX'en van alle etappes al opgeladen"
+    },
+    {
+     "id": "powerbank-minstens-10-000-mah",
+     "naam": "Powerbank (minstens 10.000 mAh)",
+     "tip": "in Dobërdol is stroom beperkt"
+    },
+    {
+     "id": "oplader-en-kabels",
+     "naam": "Oplader en kabels",
+     "tip": "stopcontacten zoals in België: geen adapter nodig"
+    },
+    {
+     "id": "simkaart-of-esim-voor-de-balkan",
+     "naam": "Simkaart of eSIM voor de Balkan",
+     "tip": "geen EU-roaming in Albanië, Kosovo en Montenegro"
+    },
+    {
+     "id": "hoofdlamp-met-reservebatterijen",
+     "naam": "Hoofdlamp met reservebatterijen",
+     "tip": ""
+    },
+    {
+     "id": "wandelstokken",
+     "naam": "Wandelstokken",
+     "tip": "handig bij de lange afdalingen"
+    },
+    {
+     "id": "zonnebril",
+     "naam": "Zonnebril",
+     "tip": ""
+    },
+    {
+     "id": "zonnecreme-spf-50-en-lippenbalsem",
+     "naam": "Zonnecrème SPF 50 en lippenbalsem",
+     "tip": ""
+    },
+    {
+     "id": "fluitje",
+     "naam": "Fluitje",
+     "tip": ""
+    },
+    {
+     "id": "nooddeken",
+     "naam": "Nooddeken",
+     "tip": ""
+    }
+   ]
+  },
+  {
+   "id": "ehbo-en-hygiene",
+   "naam": "EHBO en hygiëne",
+   "items": [
+    {
+     "id": "persoonlijke-medicatie",
+     "naam": "Persoonlijke medicatie",
+     "tip": ""
+    },
+    {
+     "id": "blarenpleisters-en-tape",
+     "naam": "Blarenpleisters en tape",
+     "tip": ""
+    },
+    {
+     "id": "pijnstillers-en-ontsmettingsmiddel",
+     "naam": "Pijnstillers en ontsmettingsmiddel",
+     "tip": ""
+    },
+    {
+     "id": "insectenwerend-middel-en-tekentang",
+     "naam": "Insectenwerend middel en tekentang",
+     "tip": ""
+    },
+    {
+     "id": "tandenborstel-en-tandpasta",
+     "naam": "Tandenborstel en tandpasta",
+     "tip": ""
+    },
+    {
+     "id": "klein-stukje-zeep-of-reisshampoo",
+     "naam": "Klein stukje zeep of reisshampoo",
+     "tip": ""
+    },
+    {
+     "id": "sneldrogende-reishanddoek",
+     "naam": "Sneldrogende reishanddoek",
+     "tip": "niet elk guesthouse geeft handdoeken"
+    },
+    {
+     "id": "toiletpapier-en-zakjes-om-het-mee-terug-",
+     "naam": "Toiletpapier en zakjes om het mee terug te nemen",
+     "tip": ""
+    },
+    {
+     "id": "handgel",
+     "naam": "Handgel",
+     "tip": ""
+    },
+    {
+     "id": "oordopjes",
+     "naam": "Oordopjes",
+     "tip": "je deelt soms kamers en hutten"
+    }
+   ]
+  },
+  {
+   "id": "slapen",
+   "naam": "Slapen",
+   "items": [
+    {
+     "id": "lakenzak",
+     "naam": "Lakenzak",
+     "tip": "voor de eenvoudige hutjes in Dobërdol en Çerem"
+    }
+   ]
+  },
+  {
+   "id": "optioneel",
+   "naam": "Optioneel",
+   "items": [
+    {
+     "id": "klein-zakmes",
+     "naam": "Klein zakmes",
+     "tip": ""
+    },
+    {
+     "id": "kaartspel-of-boek-voor-de-avonden",
+     "naam": "Kaartspel of boek voor de avonden",
+     "tip": ""
+    }
+   ]
+  }
+ ]
+}
