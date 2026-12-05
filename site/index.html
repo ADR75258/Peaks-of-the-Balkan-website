@@ -118,6 +118,8 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.revs blockquote{margin:0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;background:var(--card);padding:14px 16px}.revs .st{color:var(--red);letter-spacing:2px}.revs footer{margin-top:8px}
 @media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.gal{grid-template-columns:minmax(0,1fr)}}
 #view .sky{padding:0;background:none;margin:22px 0 8px}
+.anim{position:relative;background:#111;border-radius:12px;overflow:hidden;margin:0 0 22px;color:#fff}.anim svg{display:block;width:100%;height:auto}.anim svg text{fill:#fff;stroke:none;font:700 18px Overpass,system-ui,sans-serif}.anim svg .lbl{font-size:22px;font-weight:800}
+@media(max-width:600px){.anim .again{min-height:30px;font-size:12px;padding:0 9px;top:6px;right:6px}}.anim g.sc{transition:opacity .6s}.anim .again{position:absolute;right:10px;top:10px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #555;background:#111;color:#fff;font:600 14px Overpass,sans-serif;cursor:pointer}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:60px 0 0;z-index:20;border:0;border-radius:0;padding:12px 16px 32px;overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
@@ -338,8 +340,47 @@ function totals(){
   return `<div class="scroll"><table class="stack tot"><thead><tr><th>Routetype (6 etappes samen)</th><th>Afstand</th><th>Stijgen</th><th>Dalen</th><th>Hoogste punt</th></tr></thead><tbody>${T.map(t=>`<tr><td data-l="Routetype"><span class="nw"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;background:${COL[t.n]};vertical-align:middle;margin-right:8px"></i><b>${t.n}</b></span>${t.sub.length?`<div class="note">etappe ${t.sub.join(' en ')} officieel: daar bestaat geen ${t.n.toLowerCase()}variant</div>`:''}</td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen">+${nl(Math.round(t.up/10)*10)} m</td><td class="n" data-l="Dalen">−${nl(Math.round(t.dn/10)*10)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Berekend uit de GPX-bestanden. Hoogtemeters uit GPX liggen meestal 10–20% boven de gepubliceerde cijfers.</p>`;
 }
+// Home intro: plane BRU→TIA, taxi to Valbona, hiker over our real elevation profile, then the logo. Reduced motion shows the last frame.
+function intro(){
+  return `<div class="anim" id="anim"><svg viewBox="0 0 800 340" role="img" aria-label="Animatie: vliegtuig van Brussel naar Tirana, taxi naar Valbona, wandelaar over de zes etappes, daarna het logo met Welkom in de Vervloekte Bergen">
+  <g class="sc" id="sc1"><path id="a1" d="M90,250 Q400,20 710,250" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="10 9"/><path id="a1r" d="M90,250 Q400,20 710,250" fill="none" stroke="#e41e20" stroke-width="3"/>
+   <circle cx="90" cy="250" r="7" fill="#fff"/><circle cx="710" cy="250" r="7" fill="#e41e20"/><text x="90" y="290" text-anchor="middle">Brussel</text><text x="710" y="290" text-anchor="middle">Tirana</text><text class="lbl" x="400" y="320" text-anchor="middle">Do 2 september · vlucht naar Tirana</text>
+   <g id="pl"><path d="M-16,-2.5H6L16,0 6,2.5H-16Z M-3,-2.5-11,-15H-6L5,-2.5Z M-3,2.5-11,15H-6L5,2.5Z M-16,-2.5-20,-9H-16L-11,-2.5Z M-16,2.5-20,9H-16L-11,2.5Z" fill="#fff"/></g></g>
+  <g class="sc" id="sc2" style="opacity:0"><polygon points="0,260 120,150 190,200 300,90 380,170 470,60 560,150 640,80 730,140 800,100 800,340 0,340" fill="#2a2a2a"/><polygon points="250,130 300,90 350,130 325,120 300,135 275,122" fill="#fff" opacity=".9"/><polygon points="430,95 470,60 510,95 490,88 470,100 450,88" fill="#fff" opacity=".9"/>
+   <path id="a2" d="M60,300 C200,300 220,250 320,260 S420,300 470,240 S560,200 600,220 S700,190 740,170" fill="none" stroke="#888" stroke-width="10" stroke-linecap="round"/><path d="M60,300 C200,300 220,250 320,260 S420,300 470,240 S560,200 600,220 S700,190 740,170" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="8 8"/>
+   <text x="60" y="330">Tirana</text><text x="740" y="160" text-anchor="end">Valbona</text><text class="lbl" x="400" y="40" text-anchor="middle">Per taxi de bergen in</text>
+   <g id="tx"><rect x="-18" y="-13" width="36" height="9" rx="2" fill="#f5c400"/><path d="M-11,-13 -7,-20H7L11,-13Z" fill="#f5c400"/><path d="M-8,-13 -5.5,-18H5.5L8,-13Z" fill="#9cc7e6"/><rect x="-6" y="-24" width="12" height="4" rx="1" fill="#e41e20"/><circle cx="-10" cy="-3" r="4" fill="#000" stroke="#ccc" stroke-width="1.5"/><circle cx="10" cy="-3" r="4" fill="#000" stroke="#ccc" stroke-width="1.5"/></g></g>
+  <g class="sc" id="sc3" style="opacity:0"><g id="pf"></g><text class="lbl" x="400" y="40" text-anchor="middle">6 etappes door de Prokletije</text>
+   <g id="hk"><circle cx="0" cy="-27" r="4.5" fill="#fff"/><line x1="0" y1="-22" x2="0" y2="-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="-8" y="-23" width="6" height="11" rx="2" fill="#e41e20"/><line id="l1" x1="0" y1="-10" x2="-5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line id="l2" x1="0" y1="-10" x2="5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="1" y1="-18" x2="8" y2="0" stroke="#bbb" stroke-width="1.5"/></g></g>
+  <g class="sc" id="sc4" style="opacity:0"><image href="logo.png" x="300" y="20" width="200" height="200"/><text x="400" y="275" text-anchor="middle" style="font-size:34px;font-weight:800">Welkom in de</text><text x="400" y="318" text-anchor="middle" style="font-size:38px;font-weight:800;fill:#e41e20">Vervloekte Bergen</text></g>
+  </svg><button type="button" class="again" id="again">↻ Opnieuw</button></div>`;
+}
+let animRun=0;
+function animInit(){
+  const A=document.getElementById('anim');if(!A)return;const q=id=>A.querySelector('#'+id);
+  // profile of the 6 official stages, scaled into the 800×340 box
+  const st=DIRS.slice(0,6).map(d=>trk[d+'/'+info[d].varianten[0].file]),tot=st.reduce((a,t)=>a+t.km,0);let lo=1e9,hi=-1e9,off=0,pts=[],seps='',nrs='';
+  st.forEach(t=>t.p.forEach(p=>{lo=Math.min(lo,p[2]);hi=Math.max(hi,p[2])}));
+  const X=k=>30+740*k/tot,Y=e=>300-210*(e-lo)/(hi-lo);
+  st.forEach((t,j)=>{t.p.forEach((p,n)=>{if(n%3==0)pts.push(X(off+p[3]).toFixed(1)+','+Y(p[2]).toFixed(1))});if(j)seps+=`<line x1="${X(off)}" x2="${X(off)}" y1="80" y2="305" stroke="#111" stroke-width="2"/>`;nrs+=`<text x="${X(off+t.km/2)}" y="330" text-anchor="middle">${j+1}</text>`;off+=t.km});
+  q('pf').innerHTML=`<polygon points="30,305 ${pts.join(' ')} 770,305" fill="#3a3a3a"/>${seps}<polyline points="${pts.join(' ')}" fill="none" stroke="#666" stroke-width="3"/><polyline id="a3" points="${pts.join(' ')}" fill="none" stroke="#e41e20" stroke-width="3.5" stroke-linejoin="round"/>${nrs}`;
+  const a1=q('a1'),a1r=q('a1r'),a2=q('a2'),a3=q('a3'),L1=a1.getTotalLength(),L2=a2.getTotalLength(),L3=a3.getTotalLength();
+  a1r.style.strokeDasharray=a3.style.strokeDasharray=`${Math.max(L1,L3)} ${Math.max(L1,L3)}`;
+  const put=(g,path,L,f)=>{const p=path.getPointAtLength(L*f),r=path.getPointAtLength(Math.min(L,L*f+1)),b=path.getPointAtLength(Math.max(0,L*f-1));g.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${Math.atan2(r.y-b.y,r.x-b.x)*180/Math.PI})`)};
+  const T=[3200,3000,6000],show=n=>['sc1','sc2','sc3','sc4'].forEach((s,i)=>q(s).style.opacity=i==n?1:0);
+  const run=++animRun,t0=performance.now(),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const frame=now=>{if(run!=animRun||!document.body.contains(A))return;let t=now-t0;
+    if(t<T[0]){show(0);const f=ease(t/T[0]);put(q('pl'),a1,L1,f);a1r.style.strokeDashoffset=Math.max(L1,L3)-L1*f}
+    else if((t-=T[0])<T[1]){show(1);const f=ease(t/T[1]),p=a2.getPointAtLength(L2*f);q('tx').setAttribute('transform',`translate(${p.x},${p.y})`)}
+    else if((t-=T[1])<T[2]){show(2);const f=t/T[2],p=a3.getPointAtLength(L3*f),sw=Math.sin(now/90)*5;q('hk').setAttribute('transform',`translate(${p.x},${p.y})`);q('l1').setAttribute('x2',-sw);q('l2').setAttribute('x2',sw);a3.style.strokeDashoffset=Math.max(L1,L3)-L3*f}
+    else{show(3);return}
+    requestAnimationFrame(frame)};
+  q('again').onclick=animInit;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(3);return}
+  requestAnimationFrame(frame);
+}
 function start(){
-  return `<h2 class="t">Peaks of the Balkans · 13e editie</h2>
+  return intro()+`<h2 class="t">Peaks of the Balkans · 13e editie</h2>
   <p class="lead">De Peaks of the Balkans is een wandelroute van ongeveer 190 km door de Prokletije, de "Vervloekte Bergen" op de grens van Albanië, Kosovo en Montenegro. Sinds 2012 verbindt het pad afgelegen herdersdorpen, zomeralmen en passen boven de 2.000 m, met overnachtingen in eenvoudige familieguesthouses. Je steekt meerdere keren een landsgrens over midden in de bergen, met een grensvergunning op zak.</p>
   <p class="lead">Wij lopen van 2 tot 10 september 2027 zes etappes, van Valbona tot Vusanje: ruim 100 km en meer dan 9.000 hoogtemeters, met elke avond een warme maaltijd en een bed bij een gastgezin.</p>
   <div id="skyhere"></div>
@@ -395,7 +436,7 @@ function show(){
   const h=location.hash.slice(1),i=info[h];draws.length=1;
   const v=document.getElementById('view');document.querySelector('header').after(SKY);document.querySelector('header .sub').hidden=!h;
   v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${i.html}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
-  if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
+  if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);if(!h)animInit();const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
   if(i&&window.scrollY>400)document.querySelector('main').scrollIntoView();
 }
 (async()=>{
