@@ -119,7 +119,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 @media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.gal{grid-template-columns:minmax(0,1fr)}}
 #view .sky{padding:0;background:none;margin:22px 0 8px}
 .anim{position:relative;background:#111;border-radius:12px;overflow:hidden;margin:0 0 22px;color:#fff}.anim svg{display:block;width:100%;height:auto}.anim svg text{fill:#fff;stroke:none;font:700 18px Overpass,system-ui,sans-serif}.anim svg .lbl{font-size:22px;font-weight:800}
-@media(max-width:600px){.anim .again{min-height:30px;font-size:12px;padding:0 9px;top:6px;right:6px}}.anim g.sc{transition:opacity .6s}.anim .again{position:absolute;right:10px;top:10px;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #555;background:#111;color:#fff;font:600 14px Overpass,sans-serif;cursor:pointer}
+.anim g.sc{transition:opacity .6s}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:60px 0 0;z-index:20;border:0;border-radius:0;padding:12px 16px 32px;overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
@@ -340,11 +340,11 @@ function totals(){
   return `<div class="scroll"><table class="stack tot"><thead><tr><th>Routetype (6 etappes samen)</th><th>Afstand</th><th>Stijgen</th><th>Dalen</th><th>Hoogste punt</th></tr></thead><tbody>${T.map(t=>`<tr><td data-l="Routetype"><span class="nw"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;background:${COL[t.n]};vertical-align:middle;margin-right:8px"></i><b>${t.n}</b></span>${t.sub.length?`<div class="note">etappe ${t.sub.join(' en ')} officieel: daar bestaat geen ${t.n.toLowerCase()}variant</div>`:''}</td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen">+${nl(Math.round(t.up/10)*10)} m</td><td class="n" data-l="Dalen">−${nl(Math.round(t.dn/10)*10)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Berekend uit de GPX-bestanden. Hoogtemeters uit GPX liggen meestal 10–20% boven de gepubliceerde cijfers.</p>`;
 }
-// Home intro: plane BRU→TIA, taxi to Valbona, hiker over our real elevation profile, then the logo. Reduced motion shows the last frame.
+// Home intro (loops): plane BRU→TIA, taxi to Valbona, hiker over our real elevation profile, then the logo. Reduced motion shows the last frame.
 function intro(){
   return `<div class="anim" id="anim"><svg viewBox="0 0 800 340" role="img" aria-label="Animatie: vliegtuig van Brussel naar Tirana, taxi naar Valbona, wandelaar over de zes etappes, daarna het logo met Welkom in de Vervloekte Bergen">
   <g class="sc" id="sc1"><path id="a1" d="M90,250 Q400,20 710,250" fill="none" stroke="#666" stroke-width="3" stroke-dasharray="10 9"/><path id="a1r" d="M90,250 Q400,20 710,250" fill="none" stroke="#e41e20" stroke-width="3"/>
-   <circle cx="90" cy="250" r="7" fill="#fff"/><circle cx="710" cy="250" r="7" fill="#e41e20"/><text x="90" y="290" text-anchor="middle">Brussel</text><text x="710" y="290" text-anchor="middle">Tirana</text><text class="lbl" x="400" y="320" text-anchor="middle">Do 2 september · vlucht naar Tirana</text>
+   <circle cx="90" cy="250" r="7" fill="#fff"/><circle cx="710" cy="250" r="7" fill="#e41e20"/><text x="90" y="290" text-anchor="middle">Brussel</text><text x="710" y="290" text-anchor="middle">Tirana</text>
    <g id="pl"><path d="M-16,-2.5H6L16,0 6,2.5H-16Z M-3,-2.5-11,-15H-6L5,-2.5Z M-3,2.5-11,15H-6L5,2.5Z M-16,-2.5-20,-9H-16L-11,-2.5Z M-16,2.5-20,9H-16L-11,2.5Z" fill="#fff"/></g></g>
   <g class="sc" id="sc2" style="opacity:0"><polygon points="0,260 120,150 190,200 300,90 380,170 470,60 560,150 640,80 730,140 800,100 800,340 0,340" fill="#2a2a2a"/><polygon points="250,130 300,90 350,130 325,120 300,135 275,122" fill="#fff" opacity=".9"/><polygon points="430,95 470,60 510,95 490,88 470,100 450,88" fill="#fff" opacity=".9"/>
    <path id="a2" d="M60,300 C200,300 220,250 320,260 S420,300 470,240 S560,200 600,220 S700,190 740,170" fill="none" stroke="#888" stroke-width="10" stroke-linecap="round"/><path d="M60,300 C200,300 220,250 320,260 S420,300 470,240 S560,200 600,220 S700,190 740,170" fill="none" stroke="#111" stroke-width="2" stroke-dasharray="8 8"/>
@@ -353,7 +353,7 @@ function intro(){
   <g class="sc" id="sc3" style="opacity:0"><g id="pf"></g><text class="lbl" x="400" y="40" text-anchor="middle">6 etappes door de Prokletije</text>
    <g id="hk"><circle cx="0" cy="-27" r="4.5" fill="#fff"/><line x1="0" y1="-22" x2="0" y2="-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="-8" y="-23" width="6" height="11" rx="2" fill="#e41e20"/><line id="l1" x1="0" y1="-10" x2="-5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line id="l2" x1="0" y1="-10" x2="5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="1" y1="-18" x2="8" y2="0" stroke="#bbb" stroke-width="1.5"/></g></g>
   <g class="sc" id="sc4" style="opacity:0"><image href="logo.png" x="300" y="20" width="200" height="200"/><text x="400" y="275" text-anchor="middle" style="font-size:34px;font-weight:800">Welkom in de</text><text x="400" y="318" text-anchor="middle" style="font-size:38px;font-weight:800;fill:#e41e20">Vervloekte Bergen</text></g>
-  </svg><button type="button" class="again" id="again">↻ Opnieuw</button></div>`;
+  </svg></div>`;
 }
 let animRun=0;
 function animInit(){
@@ -373,9 +373,9 @@ function animInit(){
     if(t<T[0]){show(0);const f=ease(t/T[0]);put(q('pl'),a1,L1,f);a1r.style.strokeDashoffset=Math.max(L1,L3)-L1*f}
     else if((t-=T[0])<T[1]){show(1);const f=ease(t/T[1]),p=a2.getPointAtLength(L2*f);q('tx').setAttribute('transform',`translate(${p.x},${p.y})`)}
     else if((t-=T[1])<T[2]){show(2);const f=t/T[2],p=a3.getPointAtLength(L3*f),sw=Math.sin(now/90)*5;q('hk').setAttribute('transform',`translate(${p.x},${p.y})`);q('l1').setAttribute('x2',-sw);q('l2').setAttribute('x2',sw);a3.style.strokeDashoffset=Math.max(L1,L3)-L3*f}
-    else{show(3);return}
+    else if((t-=T[2])<4000)show(3);
+    else return animInit();  // loop: hold the logo 4 s, then start over
     requestAnimationFrame(frame)};
-  q('again').onclick=animInit;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(3);return}
   requestAnimationFrame(frame);
 }
