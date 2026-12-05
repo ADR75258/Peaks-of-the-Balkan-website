@@ -10,10 +10,10 @@
 /* VOICE everyday travel: a trail folder the group opens before and during the trek
    IDEA the red-white waymark and a topo guide's stage sheets, filed in folders
    PICTURE the whole trek as one elevation skyline; per stage the variants drawn as routes and profiles
-   COLOUR limestone white, pine green mass, waymark red accent; night is the same at dusk
+   COLOUR Albanian flag: black mass, red accent, as in the 13th-edition hexagon logo; night inverts the black to light grey
    TYPE Overpass 800 + Overpass
    LAYOUT skyline full width under the title; below, folder tree left and the open folder right; phone stacks tree as a scroller */
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf6,#111916);--ink:light-dark(#17231e,#e8eee9);--mut:light-dark(#5b6a63,#9aaba2);--pine:light-dark(#1f5a43,#3f9a74);--pine2:light-dark(#d8e7df,#1c2e26);--red:light-dark(#d22b2b,#f0544a);--line:light-dark(#dcded6,#2a3631);--card:light-dark(#ffffff,#16211c);--slate:light-dark(#6c7a86,#8c9aa6)}
+:root{color-scheme:light dark;--bg:light-dark(#faf8f6,#0f0f0f);--ink:light-dark(#151515,#eeeeee);--mut:light-dark(#5f5f5f,#a5a5a5);--pine:light-dark(#111111,#d9d9d9);--pine2:light-dark(#f6e1e0,#2a1717);--red:light-dark(#e41e20,#ff4b4d);--line:light-dark(#e0dcd9,#2c2c2c);--card:light-dark(#ffffff,#181818);--slate:light-dark(#6c7a86,#8c9aa6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
@@ -23,7 +23,7 @@ a{color:var(--pine)}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{padding-bottom:8px}
 h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;display:flex;align-items:center;gap:14px}
-.mark{flex:none;width:.8em;height:.8em;border-radius:50%;background:radial-gradient(circle,#fff 0 32%,var(--red) 33%)}
+.logo{flex:none;display:block;line-height:0}.logo img{width:1.9em;height:1.9em}
 .sub{color:var(--mut);margin:6px 0 0;font-size:17px}
 .sky{background:linear-gradient(var(--bg),var(--pine2));padding:0 max(5vw,16px) 0}
 .fig{position:relative;height:clamp(180px,24vw,260px);max-width:1240px;margin:0 auto}
@@ -34,7 +34,7 @@ main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3vw,4
 nav{position:sticky;top:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 8px}
 nav h2{font-size:13px;color:var(--mut);margin:4px 8px 6px;font-weight:600}
 .dir{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:7px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px}
-.dir:hover{background:var(--pine2)}.dir[aria-current]{background:var(--pine);color:#fff}
+.dir:hover{background:var(--pine2)}.dir[aria-current]{background:var(--pine);color:var(--bg)}
 .dir svg{flex:none;width:20px;height:16px}
 .files{margin:0 0 6px 38px;padding:0;list-style:none;font-size:13px;color:var(--mut)}
 .files li{overflow-wrap:anywhere;padding:1px 0}
@@ -68,7 +68,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nw{white-space:nowrap}
 .gpx{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--pine);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .gpx{background:none;color:inherit;font-family:inherit;cursor:pointer}.gpx.alt{border-color:var(--line);font-weight:500}
-.gpx:hover,.gpx:focus-visible{background:var(--pine);color:#fff;outline:none}
+.gpx:hover,.gpx:focus-visible{background:var(--pine);color:var(--bg);outline:none}
 .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .lists ul{margin:0;padding-left:1.1em}.lists li{margin:4px 0}
 .lists h4{margin:0 0 6px;font-size:16px}
@@ -114,7 +114,7 @@ footer{font-size:13px;color:var(--mut)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1><span class="mark" aria-hidden="true"></span>Peaks of the Balkan</h1>
+<h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar de startpagina"></a>Peaks of the Balkan</h1>
 <p class="sub">2–10 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
 </div></header>
 <div class="sky"><div class="fig" id="sky"><svg aria-label="Hoogteprofiel van de zes officiële etappes"></svg></div></div>
@@ -126,7 +126,7 @@ footer{font-size:13px;color:var(--mut)}
 <script>
 {
 const DIRS=['etappe-1-valbona-cerem','etappe-2-cerem-doberdol','etappe-3-doberdol-milishevc','etappe-4-milishevc-babino-polje','etappe-5-babino-polje-plav','etappe-6-plav-vusanje','vervoer','border-permit','paklijst','trainingsplan','reisplan'];
-const COL={Officieel:'var(--red)',Noodweer:'var(--slate)',Panoramisch:'var(--pine)'};
+const COL={Officieel:'var(--red)',Noodweer:'var(--slate)',Panoramisch:'var(--ink)'};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl=(x,d=0)=>x.toLocaleString('nl-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const folderIcon='<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="currentColor" opacity=".85"/></svg>';
