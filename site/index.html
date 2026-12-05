@@ -171,8 +171,9 @@ function sky(){
   chart(document.getElementById('sky'),(W,H)=>{
     const tot=st.reduce((a,s)=>a+s.t.km,0),pad=W<520?6:10,top=34,bot=26;let lo=1e9,hi=-1e9;
     st.forEach(s=>s.t.p.forEach(q=>{lo=Math.min(lo,q[2]);hi=Math.max(hi,q[2])}));lo=Math.floor(lo/500)*500;
-    const X=k=>pad+(W-2*pad)*k/tot,Y=e=>top+(H-top-bot)*(1-(e-lo)/(hi-lo));let off=0,area='',line='',lab='',hits='',seps='';
+    const X=k=>pad+(W-2*pad)*k/tot,Y=e=>top+(H-top-bot)*(1-(e-lo)/(hi-lo));let off=0,area='',line='',lab='',hits='',seps='',all=[];
     st.forEach((s,j)=>{const pts=s.t.p.filter((q,n)=>n%2==0||n==s.t.p.length-1).map(q=>X(off+q[3]).toFixed(1)+','+Y(q[2]).toFixed(1));
+      all.push(...pts);
       area+=`<polygon points="${X(off).toFixed(1)},${H-bot} ${pts.join(' ')} ${X(off+s.t.km).toFixed(1)},${H-bot}" fill="var(--pine)" opacity="${j%2?.78:.92}"/>`;
       line+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-linejoin="round"/>`;
       const x0=X(off),x1=X(off+s.t.km),pk=s.t.p.reduce((a,q)=>q[2]>a[2]?q:a,s.t.p[0]||[0,0,0,0]);
@@ -181,7 +182,7 @@ function sky(){
       if(W>=520)lab+=`<text x="${X(off+pk[3])}" y="${Y(pk[2])-8}" text-anchor="middle">${nl(Math.round(pk[2]/10)*10)} m</text>`;
       hits+=`<a href="#${s.i.map}" aria-label="Etappe ${s.i.nr} ${esc(s.i.titel)}"><rect class="hit" x="${x0}" y="0" width="${x1-x0}" height="${H}"/></a>`;
       off+=s.t.km});
-    return area+seps+line+lab+hits;
+    return area+seps+line+lab+hits+`<polyline id="skyp" points="${all.join(' ')}" fill="none" stroke="none"/><g id="skyhk" pointer-events="none"><circle cx="0" cy="-27" r="4.5" fill="var(--ink)"/><line x1="0" y1="-22" x2="0" y2="-10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect x="-8" y="-23" width="6" height="11" rx="2" fill="var(--red)"/><line class="l1" x1="0" y1="-10" x2="-5" y2="0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line class="l2" x1="0" y1="-10" x2="5" y2="0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line x1="1" y1="-18" x2="8" y2="0" stroke="var(--mut)" stroke-width="1.5"/></g>`;
   });
 }
 function routes(i){
@@ -355,6 +356,12 @@ function intro(){
   <g class="sc" id="sc4" style="opacity:0"><image href="logo.png" x="300" y="20" width="200" height="200"/><text x="400" y="275" text-anchor="middle" style="font-size:34px;font-weight:800">Welcome to the</text><text x="400" y="318" text-anchor="middle" style="font-size:38px;font-weight:800;fill:#e41e20">Accursed Mountains</text></g>
   </svg></div>`;
 }
+// The hiker from the intro keeps walking the elevation skyline (one lap = 30 s); with reduced motion he stands at the start.
+function skyWalk(){const t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const f=now=>{const p=document.getElementById('skyp'),g=document.getElementById('skyhk');
+    if(p&&g){if(p._L==null)p._L=p.getTotalLength();const pt=p.getPointAtLength(still?0:p._L*(((now-t0)/30000)%1)),sw=still?5:Math.sin(now/90)*5;
+      g.setAttribute('transform',`translate(${pt.x},${pt.y})`);g.querySelector('.l1').setAttribute('x2',-sw);g.querySelector('.l2').setAttribute('x2',sw)}
+    if(!still)requestAnimationFrame(f)};requestAnimationFrame(f)}
 let animRun=0;
 function animInit(){
   const A=document.getElementById('anim');if(!A)return;const q=id=>A.querySelector('#'+id);
@@ -444,7 +451,7 @@ function show(){
     await Promise.all(DIRS.map(async d=>{const r=await fetch(d+'/info.json');info[d]=await r.json();
       (info[d].varianten||[]).forEach(v=>{trk[d+'/'+v.file]=parse(v.punten||[])})}));
   }catch(e){document.getElementById('view').innerHTML='<p>Kon niet alle bestanden laden.</p>';return}
-  sky();show();addEventListener('hashchange',show);
+  sky();skyWalk();show();addEventListener('hashchange',show);
   const mb=document.getElementById('mbtn'),mn=document.querySelector('main');
   const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.getElementById('mlab').textContent=o?'Sluiten':'Menu';document.body.style.overflow=o?'hidden':''};
   mb.onclick=()=>menu(!mn.classList.contains('open'));
