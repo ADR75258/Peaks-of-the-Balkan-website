@@ -119,6 +119,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:8px 0 6px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px}
 .revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.revs blockquote{margin:0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;background:var(--card);padding:14px 16px}.revs .st{color:var(--red);letter-spacing:2px}.revs footer{margin-top:8px}
 @media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.hero{grid-template-columns:minmax(0,1fr)}.hero img{max-width:180px;order:-1}.gal{grid-template-columns:minmax(0,1fr)}}
+#view .sky{padding:0;background:none;margin:22px 0 8px}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
 @media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:60px 0 0;z-index:20;border:0;border-radius:0;padding:12px 16px 32px;overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
@@ -127,7 +128,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 </head>
 <body>
 <header class="band"><div class="wrap">
-<h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar de startpagina"></a>Peaks of the Balkan</h1>
+<h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar home"></a>Peaks of the Balkan</h1>
 <p class="sub">2–10 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
 </div></header>
 <div class="sky"><div class="fig" id="sky"><svg aria-label="Hoogteprofiel van de zes officiële etappes"></svg></div></div>
@@ -160,9 +161,9 @@ function tree(cur){
   const item=d=>{const i=info[d];if(!i)return'';const nm=i.nr?i.nr+' · '+i.titel:i.titel;return `<a class="dir" href="#${d}"${d===cur?' aria-current="page"':''}>${folderIcon}${esc(nm)}</a>`};
   const st=DIRS.filter(d=>info[d]&&info[d].nr),rest=DIRS.filter(d=>info[d]&&!info[d].nr);
   const el=document.getElementById('tree');
-  el.innerHTML='<h2>Mappen</h2>'+`<a class="dir" href="#"${cur==''?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l8-6 8 6v7H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Start</a><div class="grp"><div class="grow"><a class="dir" href="#kaart"${cur=='kaart'?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3l6-2 6 2 6-2v12l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Etappes</a><button type="button" class="tog" aria-expanded="${etOpen}" aria-controls="etsub" aria-label="Etappes ${etOpen?'inklappen':'uitklappen'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="sub" id="etsub"${etOpen?'':' hidden'}>${st.map(item).join('')}</div></div>`+rest.map(item).join('')+`<a class="dir" href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">${folderIcon}Google Drive ↗</a>`;
+  el.innerHTML='<h2>Mappen</h2>'+`<a class="dir" href="#"${cur==''?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l8-6 8 6v7H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><div class="grp"><div class="grow"><a class="dir" href="#kaart"${cur=='kaart'?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3l6-2 6 2 6-2v12l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Etappes</a><button type="button" class="tog" aria-expanded="${etOpen}" aria-controls="etsub" aria-label="Etappes ${etOpen?'inklappen':'uitklappen'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="sub" id="etsub"${etOpen?'':' hidden'}>${st.map(item).join('')}</div></div>`+rest.map(item).join('')+`<a class="dir" href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">${folderIcon}Google Drive ↗</a>`;
   el.querySelector('.tog').onclick=()=>{etOpen=!etOpen;tree(cur)};
-  const ci=info[cur];document.getElementById('mcur').textContent=cur==''?'Start':!ci?'Etappes':ci.nr?'Etappe '+ci.nr+' · '+ci.titel:ci.titel;
+  const ci=info[cur];document.getElementById('mcur').textContent=cur==''?'Home':!ci?'Etappes':ci.nr?'Etappe '+ci.nr+' · '+ci.titel:ci.titel;
   el.querySelector('.grow a').onclick=()=>{etOpen=true};
 }
 function sky(){
@@ -250,6 +251,7 @@ function calInit(v){v.querySelectorAll('.cal').forEach(s=>s.onclick=e=>{const b=
   const n=v.querySelector('.cd.now');if(n)n.scrollIntoView({block:'center'})}
 function training(i){
   return `<h2 class="t">Trainingsplan</h2><p class="lead">${esc(i.intro)}</p>
+  <div class="panel warn" style="margin:0 0 20px"><h4 style="margin:0 0 6px">⚠️ Dit is het absolute minimum</h4><p style="margin:0">Wie dit plan volgt, haalt de eindstreep. Wie het overslaat, mag hopen op de bezemwagen, en die bestaat niet in de Vervloekte Bergen. Extra trainen mag altijd. Klagen op de pas mag ook, maar dan wel bergop en zonder te stoppen.</p></div>
   <div class="cards tdoel">${i.doel.map(x=>`<div><small>${esc(x[0])}</small><b>${esc(x[1])}</b></div>`).join('')}</div>
   <ol class="steps">${i.fases.map(f=>`<li><b>${esc(f.naam)} <span class="note">${esc(f.weken)}</span></b><span>${esc(f.doel)}</span></li>`).join('')}</ol>
   ${cal(i)}
@@ -344,6 +346,7 @@ function start(){
   <p class="lead">Wij lopen van 2 tot 10 september 2027 zes etappes, van Valbona tot Vusanje: ruim 100 km en meer dan 9.000 hoogtemeters, met elke avond een warme maaltijd en een bed bij een gastgezin.</p>
   <div class="btns"><a href="#kaart">Bekijk de etappes</a><a class="alt" href="#reisplan">Reisplan</a><a class="alt" href="#trainingsplan">Trainingsplan</a><a class="alt" href="#paklijst">Paklijst</a></div></div>
   <img src="logo.png" alt="Logo Peaks of the Balkans, 13e editie"></div>
+  <div id="skyhere"></div>
   <h3>Beelden van de route</h3>
   <div class="gal"><figure><img src="overzicht.jpg" alt="Reliëfkaart van de hele route" loading="lazy"><figcaption>De hele route op de reliëfkaart</figcaption></figure><figure><img src="etappe-3-doberdol-milishevc/topo.jpg" alt="Reliëfkaart etappe 3" loading="lazy"><figcaption>Etappe 3: over de grenskam naar Kosovo</figcaption></figure><figure><img src="etappe-6-plav-vusanje/topo.jpg" alt="Reliëfkaart etappe 6" loading="lazy"><figcaption>Etappe 6: Plav – Vusanje</figcaption></figure></div>
   <h3>Wat wandelaars zeggen</h3>
@@ -391,11 +394,12 @@ function kaart(){
   document.getElementById('vPan').onchange=draw;document.getElementById('vNood').onchange=draw;
   draw();sel(pick||'Valbona');
 }
+const SKY=document.querySelector('.sky');
 function show(){
   const h=location.hash.slice(1),i=info[h];draws.length=1;
-  const v=document.getElementById('view');
+  const v=document.getElementById('view');document.querySelector('header').after(SKY);
   v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${i.html}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
-  if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
+  if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
   if(i&&window.scrollY>400)document.querySelector('main').scrollIntoView();
 }
 (async()=>{
