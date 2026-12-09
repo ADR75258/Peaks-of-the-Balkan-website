@@ -1,0 +1,6 @@
+{
+  "appId": "be.peaksofthebalkan.app",
+  "appName": "Peaks of the Balkan",
+  "webDir": "../dist",
+  "backgroundColor": "#faf8f6"
+}
