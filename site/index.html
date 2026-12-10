@@ -2,24 +2,28 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peaks of the Balkan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday travel: a trail folder the group opens before and during the trek
+/* Overpass's middle dot has zero width (Catalan l·l), so '1 · Valbona' rendered as '1 ·Valbona': the faces below take U+B7 from a system font. Same weights as the Google faces, or Chrome ignores them.
+   VOICE everyday travel: a trail folder the group opens before and during the trek
    IDEA the red-white waymark and a topo guide's stage sheets, filed in folders
    PICTURE the whole trek as one elevation skyline; per stage the variants drawn as routes and profiles
    COLOUR Albanian flag: black mass, red accent, as in the 13th-edition hexagon logo; night inverts the black to light grey
    TYPE Overpass 800 + Overpass
    LAYOUT skyline full width under the title; below, folder tree left and the open folder right; phone stacks tree as a scroller */
+@font-face{font-family:Overpass;src:local("Arial"),local("Helvetica"),local("Roboto"),local("DejaVu Sans");unicode-range:U+B7;font-weight:400}@font-face{font-family:Overpass;src:local("Arial"),local("Helvetica"),local("Roboto"),local("DejaVu Sans");unicode-range:U+B7;font-weight:600}@font-face{font-family:Overpass;src:local("Arial"),local("Helvetica"),local("Roboto"),local("DejaVu Sans");unicode-range:U+B7;font-weight:800}
 :root{color-scheme:light dark;--bg:light-dark(#faf8f6,#0f0f0f);--ink:light-dark(#151515,#eeeeee);--mut:light-dark(#5f5f5f,#a5a5a5);--pine:light-dark(#111111,#d9d9d9);--pine2:light-dark(#f6e1e0,#2a1717);--red:light-dark(#e41e20,#ff4b4d);--line:light-dark(#e0dcd9,#2c2c2c);--card:light-dark(#ffffff,#181818);--slate:light-dark(#6c7a86,#8c9aa6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
 a{color:var(--pine)}
-.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px)}
+.band{padding:clamp(24px,3.5vw,48px) max(5vw,16px,env(safe-area-inset-right))}
+header.band{padding-top:max(clamp(24px,3.5vw,48px),env(safe-area-inset-top))}footer.band{padding-bottom:max(clamp(24px,3.5vw,48px),env(safe-area-inset-bottom))}
+.skip{position:absolute;left:8px;top:-60px;z-index:30;background:var(--pine);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:700}.skip:focus{top:max(8px,env(safe-area-inset-top))}
 .wrap{max-width:1240px;margin:0 auto}
 header.band{padding-bottom:8px}
 h1{font-weight:800;font-size:clamp(34px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance;display:flex;align-items:center;gap:14px}
@@ -41,7 +45,7 @@ nav h2{font-size:13px;color:var(--mut);margin:4px 8px 6px;font-weight:600}
 .grow{display:flex;align-items:center;gap:4px}.grow .dir{flex:1}
 .tog{flex:none;width:44px;height:44px;border:0;border-radius:7px;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center}.tog:hover{background:var(--pine2)}
 .tog svg{width:14px;height:10px;transition:transform .15s}.tog[aria-expanded=false] svg{transform:rotate(-90deg)}
-.sub{margin-left:14px;padding-left:8px;border-left:2px solid var(--line)}
+nav .sub{margin-left:14px;padding-left:8px;border-left:2px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.tog svg{transition:none}}
 h2.t{font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
 .meta{color:var(--mut);margin:0 0 14px}
@@ -56,7 +60,7 @@ h3{font-size:20px;margin:30px 0 10px;font-weight:800}
 .topo{position:relative}.topo text.plc{font-weight:500;fill:#333}.topo text.lake{fill:#1f5f99;font-style:italic;font-weight:600}
 .pop{position:absolute;z-index:2;width:min(330px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.28);padding:12px 14px;font-size:14px;cursor:auto}
 .pop b{font-size:16px}.pop ul{margin:6px 0;padding-left:1.1em}.pop dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:3px 8px;margin:8px 0}.pop dt{color:var(--mut)}.pop dd{margin:0}.pop p{margin:6px 0 0}
-.pop .x{float:right;min-width:36px;min-height:36px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;margin:-8px -8px 0 0}
+.pop .x{float:right;min-width:44px;min-height:44px;border:0;background:none;color:var(--ink);font-size:22px;cursor:pointer;margin:-8px -8px 0 0}
 .leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:8px}
 .leg i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .scroll{overflow-x:auto}
@@ -66,7 +70,7 @@ td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
 .doc h2{font-size:24px;margin:34px 0 10px}.doc table{margin:12px 0;display:block;overflow-x:auto}.doc li p{margin:4px 0}.doc ul:has(input){list-style:none;padding-left:4px}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nw{white-space:nowrap}
-.gpx{display:inline-flex;align-items:center;min-height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--pine);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
+.gpx{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:18px;border:1.5px solid var(--pine);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
 .gpx{background:none;color:inherit;font-family:inherit;cursor:pointer}.gpx.alt{border-color:var(--line);font-weight:500}
 .gpx:hover,.gpx:focus-visible{background:var(--pine);color:var(--bg);outline:none}
 .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -82,7 +86,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .cards a:hover{border-color:var(--pine)}
 .cards small{display:block;color:var(--mut)}
 .pbar{position:sticky;top:8px;z-index:3;margin:0 0 8px}.pbar b{font-size:20px}.meter{height:10px;border-radius:5px;background:var(--line);margin:10px 0;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--pine);transition:width .2s}
-.pact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.pact label{display:flex;gap:8px;align-items:center;min-height:44px}.pbar button{min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.pact{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between}.pact label{display:flex;gap:8px;align-items:center;min-height:44px}.pbar button{min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
 .pcat h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.plist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .plist li{border-bottom:1px solid var(--line)}.plist label{display:flex;gap:14px;align-items:flex-start;padding:10px 4px;min-height:44px;cursor:pointer}
 .plist input,.pact input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--pine)}.plist b{font-weight:600}.plist small{display:block;color:var(--mut);font-size:14px}
@@ -119,14 +123,15 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 @media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 #view .sky{padding:0;background:none;margin:22px 0 8px}
 .anim{position:relative;background:#111;border-radius:12px;overflow:hidden;margin:0 0 22px;color:#fff}.anim svg{display:block;width:100%;height:auto}.anim svg text{fill:#fff;stroke:none;font:700 18px Overpass,system-ui,sans-serif}.anim svg .lbl{font-size:22px;font-weight:800}
-.anim g.sc{transition:opacity .6s}
+.anim g.sc{transition:opacity .6s}.anim .ap{position:absolute;right:10px;bottom:10px;min-width:44px;min-height:44px;border-radius:22px;border:1px solid #555;background:rgba(17,17,17,.8);color:#fff;font:600 14px Overpass,system-ui,sans-serif;padding:0 14px;cursor:pointer}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:60px 0 0;z-index:20;border:0;border-radius:0;padding:12px 16px 32px;overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--pine);color:var(--bg);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:0;z-index:20;border:0;border-radius:0;padding:calc(68px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){h1{font-size:28px;gap:10px}.logo img{width:1.7em;height:1.7em}.sub{font-size:14px;margin-top:4px}header.band{padding-bottom:4px}.sky .fig{height:140px}.mbtn{top:env(safe-area-inset-top)}main.open .mbtn{top:calc(4px + env(safe-area-inset-top))}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#view">Naar de inhoud</a>
 <header class="band"><div class="wrap">
 <h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar home"></a>Peaks of the Balkan</h1>
 <p class="sub">2–10 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
@@ -135,7 +140,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--pine);color:var(--bg)}
 <div class="band"><main class="wrap">
 <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tree"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="mcur">Etappes</span><i id="mlab">Menu</i></button>
 <nav id="tree" aria-label="Mappen"></nav>
-<section id="view" aria-live="polite"><p class="note">Laden…</p></section>
+<section id="view" aria-live="polite" tabindex="-1"><p class="note">Laden…</p></section>
 </main></div>
 <footer class="band"><div class="wrap">GPX berekend met BRouter op OpenStreetMap-data, © OpenStreetMap-bijdragers (ODbL); geen officiële tracks. Prijzen uit bronnen van 2026, tenzij anders vermeld. Dezelfde bestanden staan ook in de Drive-map <a href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">Peaks of the Balkans 2027</a>.</div></footer>
 <script>
@@ -354,8 +359,9 @@ function intro(){
   <g class="sc" id="sc3" style="opacity:0"><g id="pf"></g><text class="lbl" x="400" y="40" text-anchor="middle">6 etappes door de Prokletije</text>
    <g id="hk"><circle cx="0" cy="-27" r="4.5" fill="#fff"/><line x1="0" y1="-22" x2="0" y2="-10" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="-8" y="-23" width="6" height="11" rx="2" fill="#e41e20"/><line id="l1" x1="0" y1="-10" x2="-5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line id="l2" x1="0" y1="-10" x2="5" y2="0" stroke="#fff" stroke-width="3" stroke-linecap="round"/><line x1="1" y1="-18" x2="8" y2="0" stroke="#bbb" stroke-width="1.5"/></g></g>
   <g class="sc" id="sc4" style="opacity:0"><image href="logo.png" x="300" y="20" width="200" height="200"/><text x="400" y="275" text-anchor="middle" style="font-size:34px;font-weight:800">Welcome to the</text><text x="400" y="318" text-anchor="middle" style="font-size:38px;font-weight:800;fill:#e41e20">Accursed Mountains</text></g>
-  </svg></div>`;
+  </svg><button type="button" class="ap" id="ap" aria-pressed="false">Pauze</button></div>`;
 }
+let animPause=false;
 // The hiker from the intro keeps walking the elevation skyline (one lap = 30 s); with reduced motion he stands at the start.
 function skyWalk(){const t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const f=now=>{const p=document.getElementById('skyp'),g=document.getElementById('skyhk');
@@ -375,15 +381,16 @@ function animInit(){
   a1r.style.strokeDasharray=a3.style.strokeDasharray=`${Math.max(L1,L3)} ${Math.max(L1,L3)}`;
   const put=(g,path,L,f)=>{const p=path.getPointAtLength(L*f),r=path.getPointAtLength(Math.min(L,L*f+1)),b=path.getPointAtLength(Math.max(0,L*f-1));g.setAttribute('transform',`translate(${p.x},${p.y}) rotate(${Math.atan2(r.y-b.y,r.x-b.x)*180/Math.PI})`)};
   const T=[3200,3000,6000],show=n=>['sc1','sc2','sc3','sc4'].forEach((s,i)=>q(s).style.opacity=i==n?1:0);
-  const run=++animRun,t0=performance.now(),ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
-  const frame=now=>{if(run!=animRun||!document.body.contains(A))return;let t=now-t0;
+  let last=performance.now(),t0=last;const run=++animRun,ease=x=>x<.5?2*x*x:1-(-2*x+2)**2/2;
+  const frame=now=>{if(run!=animRun||!document.body.contains(A))return;if(animPause)t0+=now-last;last=now;if(animPause)return requestAnimationFrame(frame);let t=now-t0;
     if(t<T[0]){show(0);const f=ease(t/T[0]);put(q('pl'),a1,L1,f);a1r.style.strokeDashoffset=Math.max(L1,L3)-L1*f}
     else if((t-=T[0])<T[1]){show(1);const f=ease(t/T[1]),p=a2.getPointAtLength(L2*f);q('tx').setAttribute('transform',`translate(${p.x},${p.y})`)}
     else if((t-=T[1])<T[2]){show(2);const f=t/T[2],p=a3.getPointAtLength(L3*f),sw=Math.sin(now/90)*5;q('hk').setAttribute('transform',`translate(${p.x},${p.y})`);q('l1').setAttribute('x2',-sw);q('l2').setAttribute('x2',sw);a3.style.strokeDashoffset=Math.max(L1,L3)-L3*f}
     else if((t-=T[2])<4000)show(3);
     else return animInit();  // loop: hold the logo 4 s, then start over
     requestAnimationFrame(frame)};
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(3);return}
+  const ap=q('ap');ap.setAttribute('aria-pressed',animPause);ap.textContent=animPause?'Afspelen':'Pauze';ap.onclick=()=>{animPause=!animPause;ap.setAttribute('aria-pressed',animPause);ap.textContent=animPause?'Afspelen':'Pauze'};
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){show(3);ap.remove();return}
   requestAnimationFrame(frame);
 }
 function start(){
@@ -453,10 +460,10 @@ function show(){
   }catch(e){document.getElementById('view').innerHTML='<p>Kon niet alle bestanden laden.</p>';return}
   sky();skyWalk();show();addEventListener('hashchange',show);
   const mb=document.getElementById('mbtn'),mn=document.querySelector('main');
-  const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.getElementById('mlab').textContent=o?'Sluiten':'Menu';document.body.style.overflow=o?'hidden':''};
+  const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.getElementById('mlab').textContent=o?'Sluiten':'Menu';document.body.style.overflow=o?'hidden':'';if(o)document.querySelector('#tree [aria-current]')?.focus();else if(document.activeElement?.closest('#tree'))mb.focus()};
   mb.onclick=()=>menu(!mn.classList.contains('open'));
   document.getElementById('tree').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
-  addEventListener('keydown',e=>{if(e.key=='Escape')menu(false)});
+  addEventListener('keydown',e=>{if(e.key=='Escape'&&mn.classList.contains('open'))menu(false)});
   fetch('overzicht.json').then(r=>r.json()).then(o=>{OV=o;draws.forEach(f=>f())}).catch(()=>{});
   fetch('kaart-water.json').then(r=>r.json()).then(w=>{water=w;draws.forEach(f=>f())}).catch(()=>{});
 })();
