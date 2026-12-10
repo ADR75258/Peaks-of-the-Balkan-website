@@ -1,76 +1,29 @@
-# Bouwt de Android- en iOS-app uit dezelfde bron als de website (site/ -> dist/ via scripts/mksite.py).
-# Elke push naar main = nieuwe website (Netlify) + nieuwe app (release "app" op GitHub).
+# Bouwt de app (installeerbare offline web-app, zoals winkel-app) uit site/ en zet hem op GitHub Pages bij elke push naar main.
 name: App
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 concurrency:
-  group: app-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 jobs:
-  android:
+  deploy:
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: 21 }
       - run: pip install -r requirements.txt && python3 scripts/mksite.py site dist
-      - working-directory: app
-        run: |
-          npm ci
-          npx cap add android
-          mkdir -p assets && cp ../site/logo.png assets/logo.png
-          npx capacitor-assets generate --android --iconBackgroundColor '#ffffff' --iconBackgroundColorDark '#ffffff' --splashBackgroundColor '#faf8f6' --splashBackgroundColorDark '#111111'
-          # oplopend versienummer, zodat een nieuwe APK de vorige overschrijft
-          sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
-          npx cap sync android
-          # shortcut: vaste debug-sleutel uit de repo, zodat updates over de vorige versie heen installeren; voor de Play Store een echte release-sleutel als secret gebruiken
-          mkdir -p ~/.android && cp debug.keystore ~/.android/debug.keystore
-          cd android && ./gradlew assembleDebug --no-daemon
-          cp app/build/outputs/apk/debug/app-debug.apk ../../Peaks-of-the-Balkan.apk
-      - uses: actions/upload-artifact@v4
-        with: { name: android-apk, path: Peaks-of-the-Balkan.apk }
-  ios:
-    runs-on: macos-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: '3.12' }
-      - uses: actions/setup-node@v4
-        with: { node-version: 24 }
-      - run: pip install -r requirements.txt && python3 scripts/mksite.py site dist
-      - working-directory: app
-        run: |
-          npm ci
-          npx cap add ios
-          mkdir -p assets && cp ../site/logo.png assets/logo.png
-          npx capacitor-assets generate --ios --iconBackgroundColor '#ffffff' --splashBackgroundColor '#faf8f6' --splashBackgroundColorDark '#111111'
-          npx cap sync ios
-          # Ongetekende build: installeren op een iPhone vraagt ondertekening (Apple ID via Sideloadly/AltStore, of TestFlight met een Apple Developer-account)
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
-            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
-            MARKETING_VERSION=1.${{ github.run_number }} CURRENT_PROJECT_VERSION=${{ github.run_number }} build
-          mkdir Payload && cp -R build/Build/Products/Release-iphoneos/App.app Payload/
-          zip -qr ../Peaks-of-the-Balkan-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v4
-        with: { name: ios-ipa, path: Peaks-of-the-Balkan-unsigned.ipa }
-  release:
-    if: github.ref == 'refs/heads/main'
-    needs: [android, ios]
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/download-artifact@v4
-        with: { merge-multiple: true }
-      - env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
-        run: |
-          gh release delete app --yes --cleanup-tag || true
-          gh release create app Peaks-of-the-Balkan.apk Peaks-of-the-Balkan-unsigned.ipa --target "${{ github.sha }}" \
-            --title "App (laatste versie, build ${{ github.run_number }})" --notes "Automatisch gebouwd uit main@${GITHUB_SHA::7}. Android: installeer de APK. iPhone: zie README."
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

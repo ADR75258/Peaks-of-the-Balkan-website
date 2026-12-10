@@ -26,7 +26,7 @@ self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET')return;
 p = f'{O}/index.html'; s = open(p).read()
 head = ('<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111">'
         '<link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Peaks">'
-        "<script>if('serviceWorker' in navigator&&!window.Capacitor)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>")
+        "<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'))</script>")
 s, n = re.subn(r'(<meta charset[^>]*>)', lambda m: m[1] + head, s, count=1, flags=re.I); assert n == 1
 open(p, 'w').write(s)
 print(len(files), 'files cached, version', ver)
