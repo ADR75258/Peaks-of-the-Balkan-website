@@ -287,8 +287,10 @@ function topo(i){
   const vil=i.overnachtingen.map((o,k)=>{const q=(i.nr==1&&k==0)?i.varianten[0].punten[0]:i.varianten[0].punten.at(-1);return{o,xy:P(q[0],q[1])}});
   const o=i.varianten[0].punten,[st,en]=i.titel.split(' – '),ends=[[P(o[0][0],o[0][1]),st,0],[P(o[o.length-1][0],o[o.length-1][1]),en,1]];
   let vb=null,sel=-1;
-  const fit=()=>{const W=s.clientWidth,H=s.clientHeight,w=Math.max(T.w,T.h*W/H);vb={x:(T.w-w)/2,y:(T.h-w*H/W)/2,w}};
-  chart(el,(W,H)=>{if(!vb)fit();const k=vb.w/W;s.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${H*k}`);let g=`<image href="${esc(src)}" width="${T.w}" height="${T.h}"/>`;
+  const wmax=()=>Math.min(T.w,T.h*s.clientWidth/s.clientHeight);
+  const clamp=()=>{const W=s.clientWidth,H=s.clientHeight;vb.w=Math.min(vb.w,wmax());const h=vb.w*H/W;vb.x=Math.max(0,Math.min(T.w-vb.w,vb.x));vb.y=Math.max(0,Math.min(T.h-h,vb.y))};
+  const fit=()=>{const W=s.clientWidth,H=s.clientHeight,w=wmax();vb={x:(T.w-w)/2,y:(T.h-w*H/W)/2,w}};
+  chart(el,(W,H)=>{if(!vb)fit();clamp();const k=vb.w/W;s.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${H*k}`);let g=`<image href="${esc(src)}" width="${T.w}" height="${T.h}"/>`;
     [...on].filter(n=>n<i.varianten.length).sort((a,b)=>b-a).forEach(n=>{const v=i.varianten[n],d=v.naam=='Noodweer'?' stroke-dasharray="7 6"':v.naam=='Panoramisch'?' stroke-dasharray="12 5"':'';
       g+=`<polyline points="${lines[n]}" fill="none" stroke="#fff" stroke-width="${v.naam=='Officieel'?8:7}" stroke-linejoin="round" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke"/><polyline points="${lines[n]}" fill="none" stroke="${COL[v.naam]}" stroke-width="${v.naam=='Officieel'?4.5:3.5}" stroke-linejoin="round" stroke-linecap="round"${d} vector-effect="non-scaling-stroke"><title>${esc(v.naam)}</title></polyline>`});
     (T.plaatsen||[]).forEach(m=>{const[x,y]=P(m[1],m[2]);g+=`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#333"/><text x="${x+5*k}" y="${y-4*k}" class="plc" style="font-size:${12*k}px;stroke-width:${3*k}px">${esc(m[0])}</text>`});
@@ -297,7 +299,7 @@ function topo(i){
     if(showGh)gh.forEach((h,n)=>{const[x,y]=h.xy,r=(n===sel?11:8)*k;g+=`<g class="pin" tabindex="0" role="button" data-n="${n}" aria-label="${esc(h.naam)}"><path d="M${x} ${y}l${-r*.75} ${-r*1.4}a${r} ${r} 0 1 1 ${r*1.5} 0z" fill="${n===sel?'var(--red)':'#2565c7'}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y-r*2.05}" r="${r*.38}" fill="#fff"/><title>${esc(h.naam)}</title></g>`});
     return g});
   const draw=()=>draws.forEach(f=>f());
-  const zoom=(f,cx,cy)=>{const W=s.clientWidth,k=vb.w/W,nw=Math.min(Math.max(T.w,T.h*W/s.clientHeight)*1.2,Math.max(T.w/10,vb.w*f));if(cx==null){cx=W/2;cy=s.clientHeight/2}
+  const zoom=(f,cx,cy)=>{const W=s.clientWidth,k=vb.w/W,nw=Math.min(wmax(),Math.max(T.w/10,vb.w*f));if(cx==null){cx=W/2;cy=s.clientHeight/2}
     vb.x+=cx*k-cx*nw/W;vb.y+=cy*k-cy*nw/W;vb.w=nw;draw()};
   s.addEventListener('wheel',e=>{e.preventDefault();const r=s.getBoundingClientRect();zoom(e.deltaY<0?.8:1.25,e.clientX-r.left,e.clientY-r.top)},{passive:false});
   let dr=null;s.addEventListener('pointerdown',e=>{if(e.target.closest('.pin'))return;dr={x:e.clientX,y:e.clientY,vx:vb.x,vy:vb.y};s.setPointerCapture(e.pointerId);el.classList.add('drag')});
@@ -427,7 +429,9 @@ function kaart(){
   DIRS.slice(0,6).forEach(d=>info[d].varianten.forEach(v=>v.punten.forEach(q=>{la0=Math.min(la0,q[0]);la1=Math.max(la1,q[0]);lo0=Math.min(lo0,q[1]);lo1=Math.max(lo1,q[1])})));
   const k=Math.cos((la0+la1)/2*Math.PI/180),fit=()=>({x:(lo0+lo1)/2*k,y:-(la0+la1)/2,z:0});mv=mv||fit();
   el.style.aspectRatio=((lo1-lo0)*k).toFixed(4)+'/'+(la1-la0).toFixed(4);
-  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const base=Math.min((W-60)/((lo1-lo0)*k),(H-60)/(la1-la0)),sc=base*2**mv.z;
+  const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const base=Math.min((W-60)/((lo1-lo0)*k),(H-60)/(la1-la0));
+    if(OV){const m=Math.max(W/((OV.lon1-OV.lon0)*k),H/(OV.lat1-OV.lat0));mv.z=Math.max(mv.z,Math.log2(m/base));const c=base*2**mv.z,cl=(v,a,b)=>Math.max(a,Math.min(b,v));mv.x=cl(mv.x,OV.lon0*k+W/2/c,OV.lon1*k-W/2/c);mv.y=cl(mv.y,-OV.lat1+H/2/c,-OV.lat0-H/2/c)}
+    const sc=base*2**mv.z;
     const X=lon=>W/2+(lon*k-mv.x)*sc,Y=lat=>H/2+(-lat-mv.y)*sc,pan=document.getElementById('vPan')?.checked,nood=document.getElementById('vNood')?.checked;let g='';
     [['ALBANIË',42.43,20.02],['KOSOVO',42.67,20.2],['MONTENEGRO',42.6,19.86]].forEach(c=>g+=`<text x="${X(c[2])}" y="${Y(c[1])}" text-anchor="middle" style="font-size:13px;letter-spacing:.2em;opacity:.45">${c[0]}</text>`);
     if(OV){const a=[X(OV.lon0),Y(OV.lat1)],b=[X(OV.lon1),Y(OV.lat0)];g=`<image href="${OV.file}" x="${a[0]}" y="${a[1]}" width="${b[0]-a[0]}" height="${b[1]-a[1]}" preserveAspectRatio="none"/>`+g}
