@@ -483,7 +483,7 @@ function plan(h){const t=document.createElement('div');t.innerHTML=h;
 function show(){
   const h=location.hash.slice(1),i=info[h];draws.length=1;
   const v=document.getElementById('view');document.body.classList.toggle('inner',!!h);document.querySelector('header').after(SKY);document.querySelector('header .sub').hidden=!h;
-  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='albanie'?`<h2 class="t">${esc(i.titel)}</h2><div class="doc">${i.html}</div>`:h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${plan(i.html)}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
+  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='albanie'?`<h2 class="t">${esc(i.titel)}</h2><div class="doc">${i.html}</div>`:h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${plan(i.html)}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1G5GyhSG6k81STiWDy5tgv5KHPexwmJPe9Oo4453kffM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
   v.insertAdjacentHTML('afterbegin',trip());if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);if(!h)animInit();const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
   if(i&&window.scrollY>400)document.querySelector('main').scrollIntoView();
 }
