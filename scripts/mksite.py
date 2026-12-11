@@ -8,7 +8,7 @@ def icon(n, pad):  # the hexagon logo on white; pad = extra margin for maskable 
     im = Image.new('RGB', (n, n), (255, 255, 255)); k = n - 2*pad
     im.paste(LOGO.resize((k, k), Image.LANCZOS), (pad, pad), LOGO.resize((k, k), Image.LANCZOS)); return im
 icon(192, 0).save(f'{O}/icon-192.png'); icon(512, 0).save(f'{O}/icon-512.png'); icon(512, 70).save(f'{O}/icon-maskable.png'); icon(180, 0).save(f'{O}/apple-touch-icon.png')
-json.dump({'name': 'Peaks of the Balkan 2027', 'short_name': 'Peaks', 'lang': 'nl', 'start_url': './', 'scope': './', 'display': 'standalone',
+json.dump({'name': 'Peaks of the Balkans 2027', 'short_name': 'Peaks', 'lang': 'nl', 'start_url': './', 'scope': './', 'display': 'standalone',
            'background_color': '#faf8f6', 'theme_color': '#111111',
            'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': 'icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
                      {'src': 'icon-maskable.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, open(f'{O}/manifest.webmanifest', 'w'), ensure_ascii=False)
