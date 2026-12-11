@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Peaks of the Balkan</title>
+<title>Peaks of the Balkans</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ main{display:grid;grid-template-columns:280px minmax(0,1fr);gap:clamp(20px,3vw,4
 nav{position:sticky;top:16px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:10px 8px}
 nav h2{font-size:13px;color:var(--mut);margin:4px 8px 6px;font-weight:600}
 .dir{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:7px;text-decoration:none;color:var(--ink);font-weight:600;min-height:44px}
-.dir:hover{background:var(--pine2)}.dir[aria-current]{background:var(--solid);color:var(--on);box-shadow:inset 3px 0 0 var(--red)}
+.dir:hover{background:var(--pine2)}.dir[aria-current]{background:var(--solid);color:var(--on)}
 .dir svg{flex:none;width:20px;height:16px}
 .files{margin:0 0 6px 38px;padding:0;list-style:none;font-size:13px;color:var(--mut)}
 .files li{overflow-wrap:anywhere;padding:1px 0}
@@ -49,17 +49,17 @@ nav .sub{margin-left:14px;padding-left:8px;border-left:2px solid var(--line)}
 @media(prefers-reduced-motion:reduce){.tog svg{transition:none}}
 h2.t{font-weight:800;font-size:clamp(30px,4vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;text-wrap:balance}
 .meta{color:var(--mut);margin:0 0 14px}
-.lead{max-width:68ch;font-size:17px}
+.lead{max-width:36em;font-size:17px}
 h3{font-size:20px;margin:30px 0 10px;font-weight:800}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .panel{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px;box-shadow:0 1px 3px light-dark(rgb(0 0 0/.06),transparent)}
 .ph{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;padding:0;list-style:none}.chips li{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 12px;font-weight:800;font-size:17px;line-height:1.2}.chips small{display:block;font-weight:600;font-size:12px;color:var(--mut)}
-#view>h3::before{content:"";display:inline-block;width:20px;height:9px;margin-right:10px;vertical-align:2px;border-radius:2px;background:linear-gradient(var(--red) 33%,#fff 0 67%,var(--red) 0);box-shadow:0 0 0 1px var(--red)}
+#view>h3::before,.doc h2::before{content:"";display:inline-block;width:20px;height:9px;margin-right:10px;vertical-align:2px;border-radius:2px;background:linear-gradient(var(--red) 33%,#fff 0 67%,var(--red) 0);box-shadow:0 0 0 1px var(--red)}
 .warn{background:color-mix(in srgb,var(--red) 6%,var(--card));border-color:color-mix(in srgb,var(--red) 35%,var(--line))}
 .pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:32px 0 0}.pn a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 16px;min-height:44px;font-weight:800}.pn a:hover{border-color:var(--ink)}.pn small{display:block;font-weight:600;color:var(--mut)}.pn .nx{grid-column:2;text-align:right}
 .map{height:300px}.prof{height:220px}
-.topo{height:auto;max-height:clamp(420px,72vh,720px);touch-action:none;cursor:grab;border-radius:8px;overflow:hidden;background:#e9e4d6}.topo.drag{cursor:grabbing}
+.topo{height:auto;min-width:100%;max-height:clamp(420px,72vh,720px);touch-action:none;cursor:grab;border-radius:8px;overflow:hidden;background:#e9e4d6}.topo.drag{cursor:grabbing}
 .topo text{font:700 13px Overpass,sans-serif;fill:#1d1d1b;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .mapbar .sw{display:inline-block;width:18px;height:4px;border-radius:2px}
 .topo{position:relative}.topo text.plc{font-weight:500;fill:#333}.topo text.lake{fill:#1f5f99;font-style:italic;font-weight:600}
@@ -72,7 +72,7 @@ h3{font-size:20px;margin:30px 0 10px;font-weight:800}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
 td{border-bottom:1px solid var(--line);padding:8px;vertical-align:top}
-.doc h2{font-size:24px;margin:34px 0 10px}.doc table{margin:12px 0;display:block;overflow-x:auto}.doc li p{margin:4px 0}.doc ul:has(input){list-style:none;padding-left:4px}
+.doc h2{font-size:20px;font-weight:800;margin:30px 0 10px}.doc details{border-top:1px solid var(--line);margin:0}.doc details:last-of-type{border-bottom:1px solid var(--line)}.doc summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:8px 0}.doc summary h2{display:contents}.doc summary::-webkit-details-marker{display:none}.doc summary{list-style:none}.doc summary::after{content:"+";margin-left:auto;color:var(--red);font-size:24px;line-height:1}.doc details[open] summary::after{content:"−"}.doc summary h2::before{display:none}.doc table{margin:12px 0;display:block;overflow-x:auto}.doc li p{margin:4px 0}.doc ul:has(input){list-style:none;padding-left:4px}
 td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .nw{white-space:nowrap}
 .gpx{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:18px;border:1.5px solid var(--pine);text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
@@ -82,13 +82,13 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .lists{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .lists ul{margin:0;padding-left:1.1em}.lists li{margin:4px 0}
 .lists h4{margin:0 0 6px;font-size:16px}
-.warn h4{color:var(--red)}
+.warn h4{color:light-dark(#b3151a,#ff6b6d)}
 .stay{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .stay dl{margin:8px 0 0;display:grid;grid-template-columns:7em minmax(0,1fr);gap:4px 10px;font-size:15px}
 .stay dt{color:var(--mut)}.stay dd{margin:0}
 .stay b{font-size:18px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.cards a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--pine);border-radius:8px;background:var(--card);padding:12px 14px;min-height:44px}
+.cards a{display:block;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:var(--card);padding:12px 14px;min-height:44px}.cards a b{display:block;font-size:17px}.qk{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.doc>p,.doc details>p{max-width:42em}.cards a b::after{content:" →";color:var(--red)}
 .cards a:hover{border-color:var(--pine)}
 .cards small{display:block;color:var(--mut)}
 .pbar{position:sticky;top:8px;z-index:3;margin:0 0 8px}.pbar b{font-size:20px}.meter{height:10px;border-radius:5px;background:var(--line);margin:10px 0;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--pine);transition:width .2s}
@@ -102,50 +102,51 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .steps{list-style:none;padding:0;margin:0}
 .steps li{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .steps b{font-size:18px}
-.big{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;border-left:6px solid var(--red);padding-left:14px;margin:8px 0 20px;max-width:30ch}
+.big{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;color:var(--red);margin:8px 0 20px;max-width:30ch}
 .note{font-size:14px;color:var(--mut)}
-.kaart{height:auto;max-height:clamp(380px,60vh,600px);touch-action:none;cursor:grab;background:color-mix(in srgb,var(--pine2) 55%,var(--bg));border-radius:10px}
+.kaart{height:auto;min-width:100%;max-height:clamp(380px,60vh,600px);touch-action:none;cursor:grab;background:color-mix(in srgb,var(--pine2) 55%,var(--bg));border-radius:10px}
 .kaart{background:#dfe8cf}.kaart.drag{cursor:grabbing}.kaart,.topo,.kaart svg,.topo svg{overflow:hidden}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0}
 .mapbar button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Overpass,sans-serif;cursor:pointer}
 .mapbar label{display:flex;align-items:center;gap:6px;min-height:44px;font-size:15px}
 .mapbar input{width:20px;height:20px;accent-color:var(--pine)}
 .stg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}
-.stg a{text-decoration:none;color:var(--ink)}
+.stg a{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
 .stg i{display:inline-block;width:16px;height:5px;border-radius:2px;vertical-align:middle;margin-right:6px}
 .pin,.stg-l{cursor:pointer}.stg-l:hover polyline:last-of-type{stroke-width:7}
 .online td a{font-weight:600}
+.tbc{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-left:6px;color:var(--mut);vertical-align:2px}.gpxrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.gpxrow .gpx:first-child{background:#e41e20;border-color:#e41e20;color:#fff}.gpxrow .gpx:first-child:hover{background:#b8171a}.gpx small{font-weight:500;margin-left:6px;opacity:.85}.jump{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 0;padding:0;list-style:none;font-weight:600}.jump a{display:inline-flex;align-items:center;min-height:44px}.trip{display:block;text-decoration:none;background:var(--solid);color:var(--on);border-radius:10px;padding:10px 16px;margin:0 0 18px;font-weight:800;min-height:44px}.trip small{display:block;font-weight:600;opacity:.8}.err button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.steps b::first-letter{text-transform:uppercase}.dir small{display:block;font-weight:500;font-size:13px;opacity:.75}.dir span{display:block}
 .src{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap;background:var(--pine2)}
 footer{font-size:13px;color:var(--mut)}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}.pin:focus-visible{outline:none}.pin:focus-visible :is(path,circle:first-of-type){stroke:var(--red);stroke-width:4px}.hitc{fill:transparent}
 .cal{margin:0 0 28px}.cal h3{margin:0 0 8px}.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.cgrid>span{font-size:12px;color:var(--mut);text-align:center;font-weight:600}
 .cd{min-height:86px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);padding:4px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start}
 .cd b{font-size:13px;line-height:1.2}.cd.now{outline:3px solid var(--red);outline-offset:-1px}.cd.off{opacity:.35;cursor:default;background:none}.cd[aria-pressed=true]{border:2px solid var(--ink)}
 .cd i,.clg i{font-style:normal;font-size:11px;font-weight:700;line-height:1.35;border-radius:4px;padding:1px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 i.w{background:var(--red);color:#fff}i.c{background:var(--solid);color:var(--on)}i.k{background:var(--pine2);color:var(--ink)}i.r{background:var(--line);color:var(--ink)}
 .clg{display:flex;flex-wrap:wrap;gap:8px 14px;margin:0 0 14px;font-size:14px}.clg span{display:flex;gap:6px;align-items:center}.cdet{margin-top:8px}.cdet:empty{display:none}.cdet p{margin:4px 0}
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 6px}.gal figcaption small{display:block;font-size:11px;margin-top:2px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px}
-.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.revs blockquote{margin:0;border:1px solid var(--line);border-left:6px solid var(--red);border-radius:8px;background:var(--card);padding:14px 16px}.revs .st{color:var(--red);letter-spacing:2px}.revs footer{margin-top:8px}
+.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:8px 0 6px}.gal figcaption small{display:block;font-size:12px;margin-top:2px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;display:block}.gal figcaption{font-size:13px;color:var(--mut);margin-top:4px}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.revs blockquote{margin:0;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px}.revs .st{color:var(--red);font-weight:800;font-size:20px}.revs footer{margin-top:8px}
 @media(max-width:600px){.cgrid{gap:2px}.cd{min-height:66px;padding:2px}.cd b{font-size:12px}.cd i{font-size:9.5px;padding:1px 2px}.gal{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 #view .sky{padding:0;background:none;margin:22px 0 8px}
 .anim{position:relative;background:#111;border-radius:12px;overflow:hidden;margin:0 0 22px;color:#fff}.anim svg{display:block;width:100%;height:auto}.anim svg text{fill:#fff;stroke:none;font:700 18px Overpass,system-ui,sans-serif}.anim svg .lbl{font-size:22px;font-weight:800}
-.anim g.sc{transition:opacity .6s}.anim .ap{position:absolute;right:10px;bottom:10px;min-width:44px;min-height:44px;border-radius:22px;border:1px solid #555;background:rgba(17,17,17,.8);color:#fff;font:600 14px Overpass,system-ui,sans-serif;padding:0 14px;cursor:pointer}
+.anim g.sc{transition:opacity .6s}.anim .ap{position:absolute;right:10px;top:10px;min-width:44px;min-height:44px;border-radius:22px;border:1px solid #555;background:rgba(17,17,17,.8);color:#fff;font:600 14px Overpass,system-ui,sans-serif;padding:0 14px;cursor:pointer}
 .mbtn{display:none}
 /* phone: the folder tree becomes a full-screen menu behind a sticky bar that always shows where you are */
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--solid);color:var(--on);box-shadow:0 6px 18px rgb(0 0 0/.18),inset 0 -3px 0 var(--red);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:0;z-index:20;border:0;border-radius:0;padding:calc(68px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){h1{font-size:28px;gap:10px}.logo img{width:1.7em;height:1.7em}.sub{font-size:14px;margin-top:4px}header.band{padding-bottom:4px}.sky .fig{height:140px}.mbtn{top:env(safe-area-inset-top);margin-inline:calc(-1*max(5vw,16px));width:calc(100% + 2*max(5vw,16px));border-radius:0}.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{grid-column:1}.chips li{font-size:15px;padding:5px 10px}main.open .mbtn{top:env(safe-area-inset-top);left:0;margin:0;width:100%}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}.mbtn{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:21;width:100%;min-height:52px;padding:0 16px;border:0;border-radius:10px;background:var(--solid);color:var(--on);box-shadow:0 6px 18px rgb(0 0 0/.18),inset 0 -3px 0 var(--red);font:800 17px Overpass,system-ui,sans-serif;cursor:pointer;text-align:left}.mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mbtn i{font-style:normal;font-weight:600;opacity:.75;margin-left:auto}.mbtn svg{flex:none;width:22px;height:18px}nav{display:none;position:fixed;inset:0;z-index:20;border:0;border-radius:0;padding:calc(68px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));overflow:auto;box-shadow:0 -1px 0 var(--line)}main.open nav{display:block}.pbar{top:calc(60px + env(safe-area-inset-top))}main.open .mbtn{position:fixed;top:4px;left:4px;width:calc(100% - 8px)}.files{display:none}.lists{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){body.inner .sky,body.inner header .sub{display:none}h1{font-size:28px;gap:10px}.logo img{width:1.7em;height:1.7em}.sub{font-size:14px;margin-top:4px}header.band{padding-bottom:4px}.sky .fig{height:140px}.mbtn{top:env(safe-area-inset-top);margin-inline:calc(-1*max(5vw,16px));width:calc(100% + 2*max(5vw,16px));border-radius:0}.pn{grid-template-columns:minmax(0,1fr)}.pn .nx{grid-column:1}.chips li{font-size:15px;padding:5px 10px}main.open .mbtn{top:env(safe-area-inset-top);left:0;margin:0;width:100%}.two{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}.steps li{grid-template-columns:minmax(0,1fr);gap:2px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#view">Naar de inhoud</a>
 <header class="band"><div class="wrap">
-<h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar home"></a>Peaks of the Balkan</h1>
+<h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar home"></a>Peaks of the Balkans</h1>
 <p class="sub">2–10 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
 </div></header>
 <div class="sky"><div class="fig" id="sky"><svg aria-label="Hoogteprofiel van de zes officiële etappes"></svg></div></div>
 <div class="band"><main class="wrap">
 <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="tree"><svg viewBox="0 0 22 18" aria-hidden="true"><path d="M1 2h20M1 9h20M1 16h20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg><span id="mcur">Etappes</span><i id="mlab">Menu</i></button>
-<nav id="tree" aria-label="Mappen"></nav>
+<nav id="tree" aria-label="Inhoud"></nav>
 <section id="view" aria-live="polite" tabindex="-1"><p class="note">Laden…</p></section>
 </main></div>
 <footer class="band"><div class="wrap">GPX berekend met BRouter op OpenStreetMap-data, © OpenStreetMap-bijdragers (ODbL); geen officiële tracks. Prijzen uit bronnen van 2026, tenzij anders vermeld. Dezelfde bestanden staan ook in de Drive-map <a href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">Peaks of the Balkans 2027</a>.</div></footer>
@@ -153,6 +154,11 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--solid);color:var(--on)
 {
 const DIRS=['etappe-1-valbona-cerem','etappe-2-cerem-doberdol','etappe-3-doberdol-milishevc','etappe-4-milishevc-babino-polje','etappe-5-babino-polje-plav','etappe-6-plav-vusanje','vervoer','border-permit','paklijst','trainingsplan','reisplan','albanie'];
 const COL={Officieel:'var(--red)',Noodweer:'var(--slate)',Panoramisch:'var(--ink)'};
+// variant = line style everywhere (stage = colour on the overview map); the topo image is always light, so it gets fixed colours
+const DASH={Officieel:'',Noodweer:'2 6',Panoramisch:'10 5'},TCOL={Officieel:'#e41e20',Noodweer:'#56636e',Panoramisch:'#1d1d1b'};
+// the Claude artifact viewer blocks plain downloads, so there the GPX buttons open the Drive copy
+const gl=(i,v)=>window.claude?`href="${esc(v.drive)}" target="_blank" rel="noopener"`:`href="${esc(i.map+'/'+v.file)}" download`;
+const sw=(n,c)=>`<svg width="22" height="6" aria-hidden="true" style="vertical-align:middle;margin-right:6px"><line x1="1" y1="3" x2="21" y2="3" stroke="${c||COL[n]}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${DASH[n]}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const nl=(x,d=0)=>x.toLocaleString('nl-BE',{minimumFractionDigits:d,maximumFractionDigits:d});
 const folderIcon='<svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2z" fill="currentColor" opacity=".85"/></svg>';
@@ -169,10 +175,10 @@ const draws=[];const ro=new ResizeObserver(()=>draws.forEach(f=>f()));
 function chart(el,fn){const s=el.querySelector('svg');const f=()=>{const W=s.clientWidth,H=s.clientHeight;if(W&&H)s.innerHTML=fn(W,H)};draws.push(f);ro.observe(s);f()}
 let etOpen=true;
 function tree(cur){
-  const item=d=>{const i=info[d];if(!i)return'';const nm=i.nr?i.nr+' · '+i.titel:i.titel;return `<a class="dir" href="#${d}"${d===cur?' aria-current="page"':''}>${folderIcon}${esc(nm)}</a>`};
+  const item=d=>{const i=info[d];if(!i)return'';const nm=i.nr?i.nr+' · '+i.titel:i.titel;return `<a class="dir" href="#${d}"${d===cur?' aria-current="page"':''}>${folderIcon}<span>${esc(nm)}${i.datum?`<small>${esc(i.datum.replace(' 2027',''))}</small>`:''}</span></a>`};
   const st=DIRS.filter(d=>info[d]&&info[d].nr),rest=DIRS.filter(d=>info[d]&&!info[d].nr);
   const el=document.getElementById('tree');
-  el.innerHTML='<h2>Mappen</h2>'+`<a class="dir" href="#"${cur==''?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l8-6 8 6v7H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><div class="grp"><div class="grow"><a class="dir" href="#kaart"${cur=='kaart'?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3l6-2 6 2 6-2v12l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Etappes</a><button type="button" class="tog" aria-expanded="${etOpen}" aria-controls="etsub" aria-label="Etappes ${etOpen?'inklappen':'uitklappen'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="sub" id="etsub"${etOpen?'':' hidden'}>${st.map(item).join('')}</div></div>`+rest.map(item).join('')+`<a class="dir" href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">${folderIcon}Google Drive ↗</a>`;
+  el.innerHTML='<h2>Inhoud</h2>'+`<a class="dir" href="#"${cur==''?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M2 8l8-6 8 6v7H2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Home</a><div class="grp"><div class="grow"><a class="dir" href="#kaart"${cur=='kaart'?' aria-current="page"':''}><svg viewBox="0 0 20 16" aria-hidden="true"><path d="M1 3l6-2 6 2 6-2v12l-6 2-6-2-6 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Etappes</a><button type="button" class="tog" aria-expanded="${etOpen}" aria-controls="etsub" aria-label="Etappes ${etOpen?'inklappen':'uitklappen'}"><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="sub" id="etsub"${etOpen?'':' hidden'}>${st.map(item).join('')}</div></div>`+rest.map(item).join('')+`<a class="dir" href="https://drive.google.com/drive/folders/1O695P37HH2hyV6nQiVZIPaGL6z7L7e6e" target="_blank" rel="noopener">${folderIcon}Google Drive ↗</a>`;
   el.querySelector('.tog').onclick=()=>{etOpen=!etOpen;tree(cur)};
   const ci=info[cur];document.getElementById('mcur').textContent=cur==''?'Home':!ci?'Etappes':ci.nr?'Etappe '+ci.nr+' · '+ci.titel:ci.titel;
   el.querySelector('.grow a').onclick=()=>{etOpen=true};
@@ -180,7 +186,7 @@ function tree(cur){
 function sky(){
   const st=DIRS.slice(0,6).map(d=>({i:info[d],t:trk[d+'/'+info[d].varianten[0].file]}));
   chart(document.getElementById('sky'),(W,H)=>{
-    const tot=st.reduce((a,s)=>a+s.t.km,0),pad=W<520?6:10,top=34,bot=26;let lo=1e9,hi=-1e9;
+    const tot=st.reduce((a,s)=>a+s.t.km,0),pad=W<520?6:10,top=46,bot=26;let lo=1e9,hi=-1e9;
     st.forEach(s=>s.t.p.forEach(q=>{lo=Math.min(lo,q[2]);hi=Math.max(hi,q[2])}));lo=Math.floor(lo/500)*500;
     const X=k=>pad+(W-2*pad)*k/tot,Y=e=>top+(H-top-bot)*(1-(e-lo)/(hi-lo));let off=0,area='',line='',lab='',hits='',seps='',all=[];
     st.forEach((s,j)=>{const pts=s.t.p.filter((q,n)=>n%2==0||n==s.t.p.length-1).map(q=>X(off+q[3]).toFixed(1)+','+Y(q[2]).toFixed(1));
@@ -191,7 +197,7 @@ function sky(){
       if(j)seps+=`<line x1="${x0}" x2="${x0}" y1="${top-6}" y2="${H-bot}" stroke="var(--bg)" stroke-width="1.5"/>`;
       lab+=`<text x="${(x0+x1)/2}" y="${H-8}" text-anchor="middle">${W<620?s.i.nr:esc(s.i.nr+' '+s.i.titel.split(' – ')[1])}</text>`;
       if(W>=520)lab+=`<text x="${X(off+pk[3])}" y="${Y(pk[2])-8}" text-anchor="middle">${nl(Math.round(pk[2]/10)*10)} m</text>`;
-      hits+=`<a href="#${s.i.map}" aria-label="Etappe ${s.i.nr} ${esc(s.i.titel)}"><rect class="hit" x="${x0}" y="0" width="${x1-x0}" height="${H}"/></a>`;
+      hits+=`<a href="#${s.i.map}" tabindex="-1" aria-label="Etappe ${s.i.nr} ${esc(s.i.titel)}"><rect class="hit" x="${x0}" y="0" width="${x1-x0}" height="${H}"/></a>`;
       off+=s.t.km});
     return area+seps+line+lab+hits+`<polyline id="skyp" points="${all.join(' ')}" fill="none" stroke="none"/><g id="skyhk" pointer-events="none"><circle cx="0" cy="-27" r="4.5" fill="var(--ink)"/><line x1="0" y1="-22" x2="0" y2="-10" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><rect x="-8" y="-23" width="6" height="11" rx="2" fill="var(--red)"/><line class="l1" x1="0" y1="-10" x2="-5" y2="0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line class="l2" x1="0" y1="-10" x2="5" y2="0" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><line x1="1" y1="-18" x2="8" y2="0" stroke="var(--mut)" stroke-width="1.5"/></g>`;
   });
@@ -203,31 +209,35 @@ function routes(i){
     lo=Math.floor(lo/250)*250;hi=Math.ceil(hi/250)*250;const X=d=>l+(W-l-r)*d/mx,Y=e=>t+(H-t-bt)*(1-(e-lo)/(hi-lo));let g='';
     const st=hi-lo>1000?500:250;for(let e=lo;e<=hi;e+=st)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--line)"/><text x="${l-6}" y="${Y(e)+4}" text-anchor="end">${nl(e)}</text>`;
     const ks=W<520?10:5;for(let d=0;d<=mx;d+=ks)g+=`<text x="${X(d)}" y="${H-4}" text-anchor="middle">${d} km</text>`;
-    return g+vs.slice().reverse().map(x=>`<polyline points="${x.t.p.map(q=>X(q[3]).toFixed(1)+','+Y(q[2]).toFixed(1)).join(' ')}" fill="none" stroke="${COL[x.v.naam]}" stroke-width="2.5" ${x.v.naam=='Noodweer'?'stroke-dasharray="6 5"':''}/>`).join('')});
+    return g+vs.slice().reverse().map(x=>`<polyline points="${x.t.p.map(q=>X(q[3]).toFixed(1)+','+Y(q[2]).toFixed(1)).join(' ')}" fill="none" stroke="${COL[x.v.naam]}" stroke-width="2.5" stroke-dasharray="${DASH[x.v.naam]}"/>`).join('')});
 }
-const stay=o=>`<div class="panel"><b>${esc(o.plaats)}</b> <span class="note">· ${esc(o.nacht)}</span><dl><dt>Lokaal</dt><dd>${o.opties.map(esc).join(', ')}</dd><dt>Kamers</dt><dd>${esc(o.kamers)}</dd><dt>Prijs p.p.</dt><dd>${esc(o.prijs)}</dd><dt>Boeken</dt><dd>${esc(o.boeken)}</dd></dl></div>`;
+const stay=o=>`<div class="panel"><b>${esc(o.plaats)}</b> <span class="note">· ${esc(o.nacht)}</span><span class="tbc">Nog niet bevestigd</span><dl><dt>Lokaal</dt><dd>${o.opties.map(esc).join(', ')}</dd><dt>Kamers</dt><dd>${esc(o.kamers)}</dd><dt>Prijs p.p.</dt><dd>${esc(o.prijs)}</dd><dt>Boeken</dt><dd>${esc(o.boeken)}</dd></dl></div>`;
 const online=o=>!o.online?'':!o.online.length?`<p class="note">Op Booking.com en Tripadvisor staat in ${esc(o.plaats)} niets. Boek de lokale guesthouses rechtstreeks via WhatsApp of Facebook.</p>`:`<div class="scroll"><table class="stack online"><thead><tr><th>Booking.com en Tripadvisor</th><th>Score (aantal reviews)</th><th>5 kamers, 1 nacht</th><th>Per persoon</th><th>Opmerking</th></tr></thead><tbody>${o.online.map(h=>`<tr><td data-l="Accommodatie"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.naam)}</a> <span class="src">${esc(h.bron)}</span></td><td data-l="Score">${esc(h.score)}</td><td class="n" data-l="5 kamers">${h.groep?'€'+nl(h.groep):'–'}</td><td class="n" data-l="Per persoon">${h.groep?'€'+nl(Math.round(h.groep/10)):'–'}</td><td data-l="Opmerking">${esc(h.extra)}</td></tr>`).join('')}</tbody></table></div><p class="note">Prijs voor 5 kamers voor 10 personen, één nacht op ${esc(o.online_datum.split('-').reverse().join('/'))}, zonder maaltijden tenzij de accommodatie ze aanbiedt. Opgezocht op 5 december 2026; alle Booking-opties hadden toen 5 kamers vrij. Booking-scores op 10, Tripadvisor op 5.</p>`;
+const tel=s=>esc(s).replace(/\+\d[\d ]{7,}\d/g,m=>`<a href="tel:${m.replace(/ /g,'')}">${m}</a>`);
 const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 const pn=i=>{const k=DIRS.indexOf(i.map),a=info[DIRS[k-1]],b=info[DIRS[k+1]],l=(x,c,w)=>x&&x.nr?`<a class="${c}" href="#${x.map}"><small>${w}</small>${x.nr} · ${esc(x.titel)}</a>`:'';return `<div class="pn">${l(a,'pv','← Vorige etappe')}${l(b,'nx','Volgende etappe →')}</div>`};
 function stage(i){
-  const rows=i.varianten.map(v=>{const t=trk[i.map+'/'+v.file];return `<tr><td data-l="Variant"><span class="nw"><i style="display:inline-block;width:14px;height:4px;border-radius:2px;background:${COL[v.naam]};vertical-align:middle;margin-right:6px"></i>${esc(v.naam)}</span></td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen / dalen">+${nl(Math.round(t.up/5)*5)} / −${nl(Math.round(t.dn/5)*5)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td><td class="n" data-l="Asfalt">${esc(v.asfalt)}</td><td data-l="Wat is anders">${esc(v.anders)}</td><td data-l="Bestand"><a class="gpx" href="${esc(v.drive)}" target="_blank" rel="noopener" title="Opent het GPX-bestand in Google Drive, waar je het downloadt">GPX ↓</a></td></tr>`}).join('');
-  return `<h2 class="t">Etappe ${i.nr} · ${esc(i.titel)}</h2><p class="meta">${esc(i.datum)} · ${esc(i.land)}</p><ul class="chips" aria-label="Gepubliceerde cijfers">${i.gepubliceerd.split(' · ').map((x,n)=>`<li><small>${['Afstand','Stijgen / dalen','Wandeltijd'][n]||''}</small>${esc(x)}</li>`).join('')}</ul><p class="lead">${esc(i.intro)}</p>
-  <div class="panel"><div class="fig topo" id="topo"><svg role="img" aria-label="Topografische kaart van etappe ${i.nr} met de GPX-varianten en guesthouses"></svg></div>
-  <div class="mapbar"><button type="button" id="tin" aria-label="Inzoomen">+</button><button type="button" id="tout" aria-label="Uitzoomen">−</button><button type="button" id="tfit" style="font-size:14px;padding:0 12px">Alles tonen</button>
-  ${i.varianten.map((v,n)=>`<label><input type="checkbox" class="tv" data-n="${n}"${on.has(n)?' checked':''}><span class="sw" style="background:${COL[v.naam]}"></span>${esc(v.naam)}</label>`).join('')}<label><input type="checkbox" id="tg"${showGh?' checked':''}> Guesthouses</label></div>
+  const rows=i.varianten.map(v=>{const t=trk[i.map+'/'+v.file];return `<tr><td data-l="Variant"><span class="nw">${sw(v.naam)}${esc(v.naam)}</span></td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen / dalen">+${nl(Math.round(t.up/5)*5)} / −${nl(Math.round(t.dn/5)*5)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td><td class="n" data-l="Asfalt">${esc(v.asfalt)}</td><td data-l="Wat is anders">${esc(v.anders)}</td><td data-l="Bestand"><a class="gpx" ${gl(i,v)}>GPX ↓</a> <a class="note" href="${esc(v.drive)}" target="_blank" rel="noopener">Drive</a></td></tr>`}).join('');
+  return `<h2 class="t">Etappe ${i.nr} · ${esc(i.titel)}</h2><p class="meta">${esc(i.datum)} · ${esc(i.land)}</p><ul class="chips" aria-label="Officiële cijfers uit de wandelgids">${i.gepubliceerd.split(' · ').map((x,n)=>`<li><small>${['Afstand (gids)','Stijgen / dalen (gids)','Wandeltijd (gids)'][n]||''}</small>${esc(x)}</li>`).join('')}</ul>
+  <div class="gpxrow" id="gpx">${i.varianten.map(v=>{const t=trk[i.map+'/'+v.file];return `<a class="gpx${v.naam=='Officieel'?'':' alt'}" ${gl(i,v)}>${sw(v.naam,v.naam=='Officieel'?'#fff':null)}GPX ${esc(v.naam.toLowerCase())}<small>${nl(t.km,1)} km</small></a>`}).join('')}</div>
+  <ul class="jump" aria-label="Op deze pagina"><li><a href="#gpxt">GPX vergelijken</a></li><li><a href="#onderweg">Onderweg</a></li><li><a href="#slapen">Overnachting</a></li></ul>
+  <p class="lead">${esc(i.intro)}</p>
+  <div class="panel"><div class="mapbar" style="margin-top:0"><button type="button" id="tin" aria-label="Inzoomen">+</button><button type="button" id="tout" aria-label="Uitzoomen">−</button><button type="button" id="tfit" style="font-size:14px;padding:0 12px">Alles tonen</button>
+  ${i.varianten.map((v,n)=>`<label><input type="checkbox" class="tv" data-n="${n}"${on.has(n)?' checked':''}>${sw(v.naam)}${esc(v.naam)}</label>`).join('')}<label><input type="checkbox" id="tg"${showGh?' checked':''}> Guesthouses</label></div>
+  <div class="fig topo" id="topo"><svg role="img" aria-label="Topografische kaart van etappe ${i.nr} met de GPX-varianten en guesthouses"></svg></div>
   
   <p class="note">Vink één variant aan om alleen die GPX te zien, of alle drie om ze te vergelijken. Slepen verschuift de kaart, scrollen of de knoppen zoomen. Klik op een pin voor het guesthouse. ${esc(i.topo.bron)}; dikke lijnen om de 250 m. Paden en wegen staan niet op deze ondergrond.</p></div>
   <div class="panel" style="margin-top:20px"><b class="ph">Hoogteprofiel</b><div class="fig prof" id="prof"><svg aria-label="Hoogteprofiel van de aangevinkte varianten"></svg></div></div>
-  <h3>GPX-bestanden</h3><div class="scroll"><table class="stack gtab"><thead><tr><th>Variant</th><th>Afstand</th><th>Stijgen / dalen</th><th>Hoogste punt</th><th>Asfalt</th><th>Wat is anders</th><th>Bestand</th></tr></thead><tbody>${rows}</tbody></table></div>
-  <p class="note">Hoogtemeters zijn ruw berekend uit de GPX en liggen meestal 10–20% boven de gepubliceerde cijfers.${i.varianten.length<3?' Voor deze etappe bestaat geen lagere noodweerroute.':''}</p>
-  <h3>Onderweg</h3><div class="lists"><div class="panel"><h4>Bezienswaardigheden</h4>${ul(i.zien)}</div><div class="panel"><h4>Niet te missen</h4>${ul(i.nietMissen)}</div><div class="panel warn"><h4>Opletten</h4>${ul(i.opletten)}</div></div>
-  <h3>Overnachting</h3>${i.overnachtingen.map(o=>`<div class="stay">${stay(o)}</div>${online(o)}`).join('')}${pn(i)}`;
+  <h3 id="gpxt">GPX-bestanden vergelijken</h3><div class="scroll"><table class="stack gtab"><thead><tr><th>Variant</th><th>Afstand</th><th>Stijgen / dalen</th><th>Hoogste punt</th><th>Asfalt</th><th>Wat is anders</th><th>Bestand</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <p class="note">Hoogtemeters zijn ruw berekend uit de GPX en liggen meestal 10–20% boven de cijfers uit de wandelgids bovenaan.${i.varianten.length<3?' Voor deze etappe bestaat geen lagere noodweerroute.':''}</p>
+  <h3 id="onderweg">Onderweg</h3><div class="lists"><div class="panel"><h4>Bezienswaardigheden</h4>${ul(i.zien)}</div><div class="panel"><h4>Niet te missen</h4>${ul(i.nietMissen)}</div><div class="panel warn"><h4>Opletten</h4>${ul(i.opletten)}</div></div>
+  <h3 id="slapen">Overnachting</h3>${i.overnachtingen.map(o=>`<div class="stay">${stay(o)}</div>${online(o)}`).join('')}${pn(i)}`;
 }
 function vervoer(i){
   return `<h2 class="t">Vervoer</h2><p class="lead">${esc(i.intro)}</p>
-  <h3>Heenreis: luchthaven Tirana – Valbona</h3><ol class="steps">${i.heen.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>
+  <h3>Heenreis: luchthaven Tirana – Valbona</h3><ol class="steps">${i.heen.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
   <h3>Directe vluchten</h3><div class="scroll"><table class="stack"><thead><tr><th>Route</th><th>Maatschappij</th><th>Frequentie</th><th>Vertrek – aankomst</th><th>Bron</th></tr></thead><tbody>${i.vluchten.map(f=>`<tr><td data-l="Route"><b>${esc(f[0])}</b></td><td data-l="Maatschappij">${esc(f[1])}</td><td data-l="Frequentie">${esc(f[2])}</td><td data-l="Uren">${esc(f[3])}</td><td data-l="Bron"><a href="${esc(f[4])}" target="_blank" rel="noopener">FlightConnections</a></td></tr>`).join('')}</tbody></table></div>
-  <h3>Terugreis</h3><ol class="steps">${i.terug.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${esc(s[1])}</span></li>`).join('')}</ol>
+  <h3>Terugreis</h3><ol class="steps">${i.terug.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
   <div class="two" style="margin-top:24px"><div><h3 style="margin-top:0">Nacht in Shkodër</h3><div class="stay">${stay(i.shkoder)}</div></div><div><h3 style="margin-top:0">Kosten en te doen</h3><div class="panel"><table><tbody>${i.kosten.map(k=>`<tr><td>${esc(k[0])}</td><td class="n">${esc(k[1])}</td></tr>`).join('')}</tbody></table><ul style="margin:12px 0 0;padding-left:1.1em">${i.todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>${online(i.shkoder)}`;
 }
 // Month calendar of the weekly plan. Days are placed on a fixed pattern: Mon strength, Tue cardio, Wed strength (if 2×), Thu cardio, Sat (and Sun) hike.
@@ -291,12 +301,12 @@ function topo(i){
   const clamp=()=>{const W=s.clientWidth,H=s.clientHeight;vb.w=Math.min(vb.w,wmax());const h=vb.w*H/W;vb.x=Math.max(0,Math.min(T.w-vb.w,vb.x));vb.y=Math.max(0,Math.min(T.h-h,vb.y))};
   const fit=()=>{const W=s.clientWidth,H=s.clientHeight,w=wmax();vb={x:(T.w-w)/2,y:(T.h-w*H/W)/2,w}};
   chart(el,(W,H)=>{if(!vb)fit();clamp();const k=vb.w/W;s.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${H*k}`);let g=`<image href="${esc(src)}" width="${T.w}" height="${T.h}"/>`;
-    [...on].filter(n=>n<i.varianten.length).sort((a,b)=>b-a).forEach(n=>{const v=i.varianten[n],d=v.naam=='Noodweer'?' stroke-dasharray="7 6"':v.naam=='Panoramisch'?' stroke-dasharray="12 5"':'';
-      g+=`<polyline points="${lines[n]}" fill="none" stroke="#fff" stroke-width="${v.naam=='Officieel'?8:7}" stroke-linejoin="round" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke"/><polyline points="${lines[n]}" fill="none" stroke="${COL[v.naam]}" stroke-width="${v.naam=='Officieel'?4.5:3.5}" stroke-linejoin="round" stroke-linecap="round"${d} vector-effect="non-scaling-stroke"><title>${esc(v.naam)}</title></polyline>`});
-    (T.plaatsen||[]).forEach(m=>{const[x,y]=P(m[1],m[2]);g+=`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#333"/><text x="${x+5*k}" y="${y-4*k}" class="plc" style="font-size:${12*k}px;stroke-width:${3*k}px">${esc(m[0])}</text>`});
+    [...on].filter(n=>n<i.varianten.length).sort((a,b)=>b-a).forEach(n=>{const v=i.varianten[n],d=DASH[v.naam]?` stroke-dasharray="${DASH[v.naam]}"`:'';
+      g+=`<polyline points="${lines[n]}" fill="none" stroke="#fff" stroke-width="${v.naam=='Officieel'?8:7}" stroke-linejoin="round" stroke-linecap="round" opacity=".85" vector-effect="non-scaling-stroke"/><polyline points="${lines[n]}" fill="none" stroke="${TCOL[v.naam]}" stroke-width="${v.naam=='Officieel'?4.5:3.5}" stroke-linejoin="round" stroke-linecap="round"${d} vector-effect="non-scaling-stroke"><title>${esc(v.naam)}</title></polyline>`});
+    (T.plaatsen||[]).forEach(m=>{const[x,y]=P(m[1],m[2]);if(ends.some(([p])=>Math.hypot(p[0]-x,p[1]-y)<60*k))return;g+=`<circle cx="${x}" cy="${y}" r="${2.5*k}" fill="#333"/><text x="${x+5*k}" y="${y-4*k}" class="plc" style="font-size:${12*k}px;stroke-width:${3*k}px">${esc(m[0])}</text>`});
     (T.meren||[]).forEach(m=>{const[x,y]=P(m[1],m[2]);g+=`<text x="${x}" y="${y}" text-anchor="middle" class="lake" style="font-size:${13*k}px;stroke-width:${3.5*k}px">${esc(m[0])}</text>`});
     ends.forEach(([p,t,e])=>g+=`<circle cx="${p[0]}" cy="${p[1]}" r="${8*k}" fill="${e?'#1d1d1b':'#fff'}" stroke="#1d1d1b" stroke-width="3" vector-effect="non-scaling-stroke"/><text x="${p[0]+12*k}" y="${p[1]+(e?22:-12)*k}" style="font-size:${15*k}px;stroke-width:${4*k}px">${esc(t)}</text>`);
-    if(showGh)gh.forEach((h,n)=>{const[x,y]=h.xy,r=(n===sel?11:8)*k;g+=`<g class="pin" tabindex="0" role="button" data-n="${n}" aria-label="${esc(h.naam)}"><path d="M${x} ${y}l${-r*.75} ${-r*1.4}a${r} ${r} 0 1 1 ${r*1.5} 0z" fill="${n===sel?'var(--red)':'#2565c7'}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y-r*2.05}" r="${r*.38}" fill="#fff"/><title>${esc(h.naam)}</title></g>`});
+    if(showGh)gh.forEach((h,n)=>{const[x,y]=h.xy,r=(n===sel?11:8)*k;g+=`<g class="pin" tabindex="0" role="button" data-n="${n}" aria-label="${esc(h.naam)}"><circle class="hitc" cx="${x}" cy="${y-r}" r="${22*k}"/><path d="M${x} ${y}l${-r*.75} ${-r*1.4}a${r} ${r} 0 1 1 ${r*1.5} 0z" fill="${n===sel?'#0b2f6b':'#2565c7'}" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><circle cx="${x}" cy="${y-r*2.05}" r="${r*.38}" fill="#fff"/><title>${esc(h.naam)}</title></g>`});
     return g});
   const draw=()=>draws.forEach(f=>f());
   const zoom=(f,cx,cy)=>{const W=s.clientWidth,k=vb.w/W,nw=Math.min(wmax(),Math.max(T.w/10,vb.w*f));if(cx==null){cx=W/2;cy=s.clientHeight/2}
@@ -324,14 +334,14 @@ function topo(i){
 let pakOn=new Set(),pakRef=null,pakMode='lokaal';const PK='pob-paklijst-v1';
 function pak(i){const n=i.categorieen.reduce((a,c)=>a+c.items.length,0);
   return `<h2 class="t">Paklijst</h2><p class="lead">${esc(i.intro)}</p>
-  <div class="pbar panel"><div><b id="pcount">0 / ${n}</b> ingepakt <span class="note" id="pstore">Bewaard in deze browser</span></div><div class="meter"><i id="pmeter"></i></div>
+  <div class="pbar panel"><div><b id="pcount">0 / ${n}</b> ingepakt <span class="note" id="pstore">· Bewaard op dit toestel</span></div><div class="meter"><i id="pmeter"></i></div>
   <div class="pact"><label><input type="checkbox" id="phide"> Verberg wat al ingepakt is</label><button type="button" id="preset">Alles leegmaken</button></div><div id="pconf" hidden class="note">Alle vinkjes wissen? <button type="button" id="pyes">Ja, wissen</button> <button type="button" id="pno">Nee</button></div></div>
   ${i.categorieen.map(c=>`<section class="pcat" data-c="${esc(c.id)}"><h3><span>${esc(c.naam)}</span> <small class="note" data-cc="${esc(c.id)}"></small></h3><ul class="plist">${c.items.map(it=>`<li data-i="${esc(it.id)}"><label><input type="checkbox" value="${esc(it.id)}"><span><b>${esc(it.naam)}</b>${it.tip?`<small>${esc(it.tip)}</small>`:''}</span></label></li>`).join('')}</ul></section>`).join('')}`}
 function pakPaint(i){const v=document.getElementById('view');if(!document.getElementById('pcount'))return;let tot=0,on=0;
   i.categorieen.forEach(c=>{let k=0;c.items.forEach(it=>{const b=v.querySelector(`input[value="${it.id}"]`),x=pakOn.has(it.id);b.checked=x;b.closest('li').classList.toggle('done',x);k+=x})
     ;v.querySelector(`[data-cc="${c.id}"]`).textContent=`${k}/${c.items.length}`;tot+=c.items.length;on+=k});
   document.getElementById('pcount').textContent=`${on} / ${tot}`;document.getElementById('pmeter').style.width=(100*on/tot)+'%';
-  document.getElementById('pstore').textContent=pakMode=='db'?'· Bewaard in je Claude-account, enkel voor jou':'· Bewaard in deze browser'}
+  document.getElementById('pstore').textContent=pakMode=='db'?'· Bewaard in je Claude-account, enkel voor jou':'· Bewaard op dit toestel'}
 function pakSave(){try{localStorage.setItem(PK,JSON.stringify([...pakOn]))}catch{}if(pakRef)pakRef.set({items:[...pakOn],bijgewerkt:Date.now()}).catch(()=>{})}
 function pakInit(i){
   try{pakOn=new Set(JSON.parse(localStorage.getItem(PK)||'[]'))}catch{}
@@ -350,10 +360,10 @@ let mv=null,onlyStage=0,pick='',water=null,OV=null;
 function places(){const st=DIRS.slice(0,6).map(d=>info[d]),out=[];
   st.forEach((i,j)=>{const o=i.varianten[0].punten;i.overnachtingen.forEach((n,k)=>{const q=(j==0&&k==0)?o[0]:o[o.length-1];out.push({...n,lat:q[0],lon:q[1],map:i.map})})});return out}
 function totals(){
-  const T=['Officieel','Panoramisch','Noodweer'].map(n=>{let km=0,up=0,dn=0,mx=0;const sub=[];
+  const T=['Officieel','Noodweer','Panoramisch'].map(n=>{let km=0,up=0,dn=0,mx=0;const sub=[];
     DIRS.slice(0,6).forEach(d=>{const i=info[d],v=i.varianten.find(x=>x.naam==n)||(sub.push(i.nr),i.varianten[0]),t=trk[d+'/'+v.file];km+=t.km;up+=t.up;dn+=t.dn;mx=Math.max(mx,t.mx)});
     return{n,km,up,dn,mx,sub}});
-  return `<div class="scroll"><table class="stack tot"><thead><tr><th>Routetype (6 etappes samen)</th><th>Afstand</th><th>Stijgen</th><th>Dalen</th><th>Hoogste punt</th></tr></thead><tbody>${T.map(t=>`<tr><td data-l="Routetype"><span class="nw"><i style="display:inline-block;width:16px;height:4px;border-radius:2px;background:${COL[t.n]};vertical-align:middle;margin-right:8px"></i><b>${t.n}</b></span>${t.sub.length?`<div class="note">etappe ${t.sub.join(' en ')} officieel: daar bestaat geen ${t.n.toLowerCase()}variant</div>`:''}</td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen">+${nl(Math.round(t.up/10)*10)} m</td><td class="n" data-l="Dalen">−${nl(Math.round(t.dn/10)*10)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td></tr>`).join('')}</tbody></table></div>
+  return `<div class="scroll"><table class="stack tot"><thead><tr><th>Routetype (6 etappes samen)</th><th>Afstand</th><th>Stijgen</th><th>Dalen</th><th>Hoogste punt</th></tr></thead><tbody>${T.map(t=>`<tr><td data-l="Routetype"><span class="nw">${sw(t.n,'var(--ink)')}<b>${t.n}</b></span>${t.sub.length?`<div class="note">etappe ${t.sub.join(' en ')} officieel: daar bestaat geen ${t.n.toLowerCase()}variant</div>`:''}</td><td class="n" data-l="Afstand">${nl(t.km,1)} km</td><td class="n" data-l="Stijgen">+${nl(Math.round(t.up/10)*10)} m</td><td class="n" data-l="Dalen">−${nl(Math.round(t.dn/10)*10)} m</td><td class="n" data-l="Hoogste punt">${nl(Math.round(t.mx/5)*5)} m</td></tr>`).join('')}</tbody></table></div>
   <p class="note">Berekend uit de GPX-bestanden. Hoogtemeters uit GPX liggen meestal 10–20% boven de gepubliceerde cijfers.</p>`;
 }
 // Home intro (loops): plane BRU→TIA, taxi to Valbona, hiker over our real elevation profile, then the logo. Reduced motion shows the last frame.
@@ -375,9 +385,10 @@ let animPause=false;
 // The hiker from the intro keeps walking the elevation skyline (one lap = 30 s); with reduced motion he stands at the start.
 function skyWalk(){const t0=performance.now(),still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const f=now=>{const p=document.getElementById('skyp'),g=document.getElementById('skyhk');
-    if(p&&g){if(p._L==null)p._L=p.getTotalLength();const pt=p.getPointAtLength(still?0:p._L*(((now-t0)/30000)%1)),sw=still?5:Math.sin(now/90)*5;
+    if(p&&g){if(p._L==null)p._L=p.getTotalLength();const pt=p.getPointAtLength(still?p._L*.5:p._L*(((now-t0)/30000)%1)),sw=still?5:Math.sin(now/90)*5;
       g.setAttribute('transform',`translate(${pt.x},${pt.y})`);g.querySelector('.l1').setAttribute('x2',-sw);g.querySelector('.l2').setAttribute('x2',sw)}
-    if(!still)requestAnimationFrame(f)};requestAnimationFrame(f)}
+    // the skyline redraws on resize and route changes, which resets the hiker, so a standing hiker is re-placed twice a second
+    if(!still)requestAnimationFrame(f);else setTimeout(()=>requestAnimationFrame(f),500)};requestAnimationFrame(f)}
 let animRun=0;
 function animInit(){
   const A=document.getElementById('anim');if(!A)return;const q=id=>A.querySelector('#'+id);
@@ -407,20 +418,21 @@ function start(){
   return intro()+`<h2 class="t">Peaks of the Balkans · 13e editie</h2>
   <p class="lead">De Peaks of the Balkans is een wandelroute van ongeveer 190 km door de Prokletije, de "Vervloekte Bergen" op de grens van Albanië, Kosovo en Montenegro. Sinds 2012 verbindt het pad afgelegen herdersdorpen, zomeralmen en passen boven de 2.000 m, met overnachtingen in eenvoudige familieguesthouses. Je steekt meerdere keren een landsgrens over midden in de bergen, met een grensvergunning op zak.</p>
   <p class="lead">Wij lopen van 2 tot 10 september 2027 zes etappes, van Valbona tot Vusanje: ruim 100 km en meer dan 9.000 hoogtemeters, met elke avond een warme maaltijd en een bed bij een gastgezin.</p>
+  <div class="cards qk" style="margin:18px 0 8px"><a href="#kaart"><b>Etappes en GPX</b><small>Kaart, routes en bestanden per dag</small></a><a href="#kaart"><b>Waar slapen we</b><small>Overnachtingen per plaats</small></a><a href="#vervoer"><b>Vervoer</b><small>Vluchten en rit naar Valbona</small></a><a href="#paklijst"><b>Paklijst</b><small>Vink af wat in je rugzak zit</small></a></div>
   <div id="skyhere"></div>
   <h3>Beelden van de route</h3>
   <div class="gal"><figure><a href="fotos/valbona-vallei.jpg" target="_blank" rel="noopener"><img src="fotos/valbona-vallei.jpg" alt="De Valbona-vallei, startpunt van etappe 1" loading="lazy"></a><figcaption>De Valbona-vallei, startpunt van etappe 1<small>Foto: Alexkom000, <a href="https://commons.wikimedia.org/wiki/File:2024-10-14_Valbona_Valley_5.jpg" target="_blank" rel="noopener">CC BY 4.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/valbona-pas.jpg" target="_blank" rel="noopener"><img src="fotos/valbona-pas.jpg" alt="Uitzicht over de Valbona-vallei vanaf de pas" loading="lazy"></a><figcaption>Uitzicht over de Valbona-vallei vanaf de pas<small>Foto: Jirka Dl, <a href="https://commons.wikimedia.org/wiki/File:Valbona_Valley_from_Valbona_Pass.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/milishevc.jpg" target="_blank" rel="noopener"><img src="fotos/milishevc.jpg" alt="Milishevc in de Deçani-bergen (etappe 3–4)" loading="lazy"></a><figcaption>Milishevc in de Deçani-bergen (etappe 3–4)<small>Foto: Bruno Rijsman, <a href="https://commons.wikimedia.org/wiki/File:Peaks_of_the_Balkans_-_83_(25019632718).jpg" target="_blank" rel="noopener">CC BY 2.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/gjeravica.jpg" target="_blank" rel="noopener"><img src="fotos/gjeravica.jpg" alt="Hartvormig meer bij de Gjeravica, Kosovo" loading="lazy"></a><figcaption>Hartvormig meer bij de Gjeravica, Kosovo<small>Foto: Venera N. Lekaj - Lela, <a href="https://commons.wikimedia.org/wiki/File:Gjeravica_Mountain,_Kosova.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/marijash.jpg" target="_blank" rel="noopener"><img src="fotos/marijash.jpg" alt="Klimmen naar een zadel bij de Marijash, grens Kosovo–Montenegro" loading="lazy"></a><figcaption>Klimmen naar een zadel bij de Marijash, grens Kosovo–Montenegro<small>Foto: Bruno Rijsman, <a href="https://commons.wikimedia.org/wiki/File:Peaks_of_the_Balkans_-_78_(25019633308).jpg" target="_blank" rel="noopener">CC BY 2.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/plav.jpg" target="_blank" rel="noopener"><img src="fotos/plav.jpg" alt="Het meer van Plav (etappe 5–6)" loading="lazy"></a><figcaption>Het meer van Plav (etappe 5–6)<small>Foto: Андрей Романенко, <a href="https://commons.wikimedia.org/wiki/File:Plav_Lake_in_Montenegro_01.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/forca.jpg" target="_blank" rel="noopener"><img src="fotos/forca.jpg" alt="De Forca boven de Ropojana-vallei bij Vusanje" loading="lazy"></a><figcaption>De Forca boven de Ropojana-vallei bij Vusanje<small>Foto: Bruno Rijsman, <a href="https://commons.wikimedia.org/wiki/File:Peaks_of_the_Balkans_-_236_(38175747064).jpg" target="_blank" rel="noopener">CC BY 2.0</a> via Wikimedia Commons</small></figcaption></figure><figure><a href="fotos/grebaje.jpg" target="_blank" rel="noopener"><img src="fotos/grebaje.jpg" alt="Maja Vukoces vanuit de Grebaje-vallei bij Vusanje" loading="lazy"></a><figcaption>Maja Vukoces vanuit de Grebaje-vallei bij Vusanje<small>Foto: Marko Randjic, <a href="https://commons.wikimedia.org/wiki/File:Maja_Vukoces_01.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a> via Wikimedia Commons</small></figcaption></figure></div>
   <h3>Wat wandelaars zeggen</h3>
-  <div class="revs"><blockquote><div class="st" aria-label="4,6 op 5">★★★★★</div><p>Gemiddeld 4,6 op 5 uit 32 reviews op AllTrails, en al meer dan 400 keer gewandeld. Wandelaars roemen vooral de prachtige uitzichten en de zee van wilde bloemen. Hun tips: vertrek vroeg, neem genoeg tussendoortjes mee en gebruik wandelstokken.</p><footer class="note">Samenvatting van de reviews op <a href="https://www.alltrails.com/trail/albania/shkoder/peaks-of-the-balkans-full-trail" target="_blank" rel="noopener">AllTrails</a></footer></blockquote>
-  <blockquote><div class="st" aria-label="4,8 op 5">★★★★★</div><p>De afzonderlijke etappes, zoals Valbonë – Çerem en Plav – Vusanje, scoren 4,8 op 5. Bijna iedereen noemt ze zwaar maar de moeite meer dan waard.</p><footer class="note">AllTrails, per etappe</footer></blockquote>
-  <blockquote><div class="st" aria-label="5 op 5">★★★★★</div><p>"Wat een tocht! Maar wees gewaarschuwd: je moet echt hard zijn en kunnen incasseren. Lange dagen, steile passen, soms regen op je kop en geen lift naar boven. Eerlijk gezegd: wellicht niets voor Jeroen."</p><footer class="note">De organisatie, met een knipoog 😉</footer></blockquote></div>`;
+  <div class="revs"><blockquote><div class="st" aria-label="4,6 op 5">4,6 / 5 ★</div><p>Gemiddeld 4,6 op 5 uit 32 reviews op AllTrails, en al meer dan 400 keer gewandeld. Wandelaars roemen vooral de prachtige uitzichten en de zee van wilde bloemen. Hun tips: vertrek vroeg, neem genoeg tussendoortjes mee en gebruik wandelstokken.</p><footer class="note">Samenvatting van de reviews op <a href="https://www.alltrails.com/trail/albania/shkoder/peaks-of-the-balkans-full-trail" target="_blank" rel="noopener">AllTrails</a></footer></blockquote>
+  <blockquote><div class="st" aria-label="4,8 op 5">4,8 / 5 ★</div><p>De afzonderlijke etappes, zoals Valbonë – Çerem en Plav – Vusanje, scoren 4,8 op 5. Bijna iedereen noemt ze zwaar maar de moeite meer dan waard.</p><footer class="note">AllTrails, per etappe</footer></blockquote>
+  <blockquote><div class="st" aria-label="5 op 5">5 / 5 ★</div><p>"Wat een tocht! Maar wees gewaarschuwd: je moet echt hard zijn en kunnen incasseren. Lange dagen, steile passen, soms regen op je kop en geen lift naar boven. Eerlijk gezegd: wellicht niets voor Jeroen."</p><footer class="note">De organisatie, met een knipoog 😉</footer></blockquote></div>`;
 }
 function home(){
   return `<h2 class="t">Alle etappes op de kaart</h2><p class="lead">Zes etappes door Albanië, Kosovo en Montenegro. Klik op een rondje voor de overnachtingen in die plaats, of op een lijn of nummer om naar die etappe te gaan. Slepen verschuift de kaart, scrollen of de knoppen zoomen.</p>
   ${totals()}
-  <div class="fig kaart" id="kaart"><svg role="img" aria-label="Kaart met de zes etappes en de overnachtingsplaatsen"></svg></div>
   <div class="mapbar"><button type="button" id="zin" aria-label="Inzoomen">+</button><button type="button" id="zout" aria-label="Uitzoomen">−</button><button type="button" id="zfit" style="font-size:14px;padding:0 12px">Alles tonen</button>
-  <label><input type="checkbox" id="vPan"> Panoramische varianten</label><label><input type="checkbox" id="vNood"> Noodweervarianten</label></div>
+  <label><input type="checkbox" id="vPan">${sw('Panoramisch','var(--ink)')}Panoramische varianten</label><label><input type="checkbox" id="vNood">${sw('Noodweer','var(--ink)')}Noodweervarianten</label></div>
+  <div class="fig kaart" id="kaart"><svg role="img" aria-label="Kaart met de zes etappes en de overnachtingsplaatsen"></svg></div>
   <div class="stg">${DIRS.slice(0,6).map((d,j)=>`<a href="#${d}"><i style="background:${SC[j]}"></i>${info[d].nr}. ${esc(info[d].titel)} · ${esc(info[d].datum.replace(' 2027',''))}</a>`).join('')}</div>
   <div id="pl"></div>`;
 }
@@ -440,9 +452,9 @@ function kaart(){
       water.meren.forEach(m=>{if(!m.n)return;const cx=m.c.reduce((a,c)=>a+c[0],0)/m.c.length,cy=m.c.reduce((a,c)=>a+c[1],0)/m.c.length;g+=`<text x="${X(cx)}" y="${Y(cy)+28}" text-anchor="middle" style="fill:#1f5f99;font-style:italic;font-size:12px">${esc(m.n)}</text>`})}
     DIRS.slice(0,6).forEach((d,j)=>{const i=info[d];i.varianten.slice().reverse().forEach(v=>{const off=v.naam=='Officieel';if(!off&&!((v.naam=='Panoramisch'&&pan)||(v.naam=='Noodweer'&&nood)))return;
       const pts=v.punten.map(q=>X(q[1]).toFixed(1)+','+Y(q[0]).toFixed(1)).join(' ');
-      g+=`<a href="#${d}" data-go="${d}" class="stg-l" aria-label="Etappe ${i.nr} ${esc(i.titel)} ${esc(v.naam)}"><polyline points="${pts}" fill="none" stroke="transparent" stroke-width="20" stroke-linejoin="round" pointer-events="stroke"/><polyline points="${pts}" fill="none" stroke="var(--bg)" stroke-width="${off?8:6}" stroke-linejoin="round" opacity=".7"/><polyline points="${pts}" fill="none" stroke="${SC[j]}" stroke-width="${off?4.5:3}" stroke-linejoin="round" stroke-linecap="round" ${v.naam=='Panoramisch'?'stroke-dasharray="9 6"':v.naam=='Noodweer'?'stroke-dasharray="2 6"':''}><title>Etappe ${i.nr}: ${esc(i.titel)} (${esc(v.naam.toLowerCase())})</title></polyline></a>`});
-      const o=i.varianten[0].punten,m=o[Math.floor(o.length/2)];g+=`<a href="#${d}" data-go="${d}" class="stg-l" aria-label="Naar etappe ${i.nr}"><circle cx="${X(m[1])}" cy="${Y(m[0])}" r="11" fill="${SC[j]}" stroke="var(--bg)" stroke-width="2"/><text x="${X(m[1])}" y="${Y(m[0])+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px;font-weight:800">${i.nr}</text>`+`</a>`});
-    P.forEach(p=>{const x=X(p.lon),y=Y(p.lat),sel=p.plaats==pick;g+=`<g class="pin" tabindex="0" role="button" data-p="${esc(p.plaats)}" aria-label="Overnachtingen ${esc(p.plaats)}"><circle cx="${x}" cy="${y}" r="${sel?10:8}" fill="${sel?'var(--red)':'var(--card)'}" stroke="var(--ink)" stroke-width="2.5"/><text x="${x+13}" y="${y-10}">${esc(p.plaats)}</text></g>`});
+      g+=`<a href="#${d}" data-go="${d}" class="stg-l" aria-label="Etappe ${i.nr} ${esc(i.titel)} ${esc(v.naam)}"><polyline points="${pts}" fill="none" stroke="transparent" stroke-width="20" stroke-linejoin="round" pointer-events="stroke"/><polyline points="${pts}" fill="none" stroke="var(--bg)" stroke-width="${off?8:6}" stroke-linejoin="round" opacity=".7"/><polyline points="${pts}" fill="none" stroke="${SC[j]}" stroke-width="${off?4.5:3}" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="${DASH[v.naam]}"><title>Etappe ${i.nr}: ${esc(i.titel)} (${esc(v.naam.toLowerCase())})</title></polyline></a>`});
+      const o=i.varianten[0].punten,m=o[Math.floor(o.length/2)];g+=`<a href="#${d}" data-go="${d}" class="stg-l" aria-label="Naar etappe ${i.nr}"><circle class="hitc" cx="${X(m[1])}" cy="${Y(m[0])}" r="22"/><circle cx="${X(m[1])}" cy="${Y(m[0])}" r="11" fill="${SC[j]}" stroke="var(--bg)" stroke-width="2"/><text x="${X(m[1])}" y="${Y(m[0])+4.5}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:12px;font-weight:800">${i.nr}</text>`+`</a>`});
+    P.forEach(p=>{const x=X(p.lon),y=Y(p.lat),sel=p.plaats==pick,fl=x+13+p.plaats.length*7.5>W-6;g+=`<g class="pin" tabindex="0" role="button" data-p="${esc(p.plaats)}" aria-label="Overnachtingen ${esc(p.plaats)}"><circle class="hitc" cx="${x}" cy="${y}" r="22"/><circle cx="${x}" cy="${y}" r="${sel?10:8}" fill="${sel?'var(--ink)':'var(--card)'}" stroke="var(--ink)" stroke-width="2.5"/><text x="${fl?x-13:x+13}" y="${y-10}"${fl?' text-anchor="end"':''}>${esc(p.plaats)}</text></g>`});
     s.innerHTML=g};
   const ro2=new ResizeObserver(draw);ro2.observe(s);draws.push(draw);
   const zoom=(dz,cx,cy)=>{const W=s.clientWidth,H=s.clientHeight,base=Math.min((W-60)/((lo1-lo0)*k),(H-60)/(la1-la0)),a=base*2**mv.z;mv.z=Math.max(-1,Math.min(5,mv.z+dz));const b=base*2**mv.z;
@@ -459,18 +471,27 @@ function kaart(){
   draw();sel(pick||'Valbona');
 }
 const SKY=document.querySelector('.sky');
+// During the trip (2–10 Sep 2027) a bar on top points to today's or tomorrow's stage
+function trip(){const t=new Date(),d=t.getDate();if(t.getFullYear()!=2027||t.getMonth()!=8||d<2||d>10)return'';
+  const st=n=>info[DIRS[n-3]],a=d>=3&&d<=8?st(d):null,b=d+1>=3&&d+1<=8?st(d+1):null;
+  return a?`<a class="trip" href="#${a.map}"><small>Vandaag</small>Etappe ${a.nr} · ${esc(a.titel)}</a>`:b?`<a class="trip" href="#${b.map}"><small>Morgen</small>Etappe ${b.nr} · ${esc(b.titel)}</a>`:''}
+// Reisplan: the day table stays open, the background sections fold away; stage names link to their page
+function plan(h){const t=document.createElement('div');t.innerHTML=h;
+  t.querySelector('table')?.querySelectorAll('td').forEach(td=>{const m=td.textContent.match(/^Etappe (\d)/);if(m)td.innerHTML=`<a href="#${DIRS[m[1]-1]}">${td.innerHTML}</a>`});
+  const out=[];let cur=null;[...t.childNodes].forEach(n=>{if(n.nodeName=='H2'&&n.id!='samenvatting'){cur=document.createElement('details');const s=document.createElement('summary');s.appendChild(n);cur.appendChild(s);out.push(cur)}else if(cur)cur.appendChild(n);else out.push(n)});
+  t.replaceChildren(...out);return t.innerHTML}
 function show(){
   const h=location.hash.slice(1),i=info[h];draws.length=1;
-  const v=document.getElementById('view');document.querySelector('header').after(SKY);document.querySelector('header .sub').hidden=!h;
-  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='albanie'?`<h2 class="t">${esc(i.titel)}</h2><div class="doc">${i.html}</div>`:h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${i.html}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1tBGZeOdgri_lKxZKdZlLwaVoY_873RHkWOcdb-Y5iSM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
-  if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);if(!h)animInit();const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
+  const v=document.getElementById('view');document.body.classList.toggle('inner',!!h);document.querySelector('header').after(SKY);document.querySelector('header .sub').hidden=!h;
+  v.innerHTML=!h?start():!i?home():i.nr?stage(i):h=='vervoer'?vervoer(i):h=='paklijst'?pak(i):h=='trainingsplan'?training(i):h=='albanie'?`<h2 class="t">${esc(i.titel)}</h2><div class="doc">${i.html}</div>`:h=='reisplan'?`<h2 class="t">Reisplan</h2><div class="doc">${plan(i.html)}</div><p class="note">Ook als <a href="https://docs.google.com/document/d/1G5GyhSG6k81STiWDy5tgv5KHPexwmJPe9Oo4453kffM/edit" target="_blank" rel="noopener">Google Doc</a>.</p>`:permit(i);
+  v.insertAdjacentHTML('afterbegin',trip());if(i&&i.nr)routes(i);if(h&&!i)kaart();if(h=='paklijst')pakInit(i);if(h=='trainingsplan')calInit(v);const sh=v.querySelector('#skyhere');if(sh)sh.replaceWith(SKY);if(!h)animInit();const wk=v.querySelector('[data-wk]');if(wk)wk.onclick=e=>{e.preventDefault();document.getElementById('wk'+wk.dataset.wk)?.scrollIntoView({behavior:'smooth',block:'center'})};tree(!h?'':i?h:'kaart');
   if(i&&window.scrollY>400)document.querySelector('main').scrollIntoView();
 }
 (async()=>{
   try{
     await Promise.all(DIRS.map(async d=>{const r=await fetch(d+'/info.json');info[d]=await r.json();
       (info[d].varianten||[]).forEach(v=>{trk[d+'/'+v.file]=parse(v.punten||[])})}));
-  }catch(e){document.getElementById('view').innerHTML='<p>Kon niet alle bestanden laden.</p>';return}
+  }catch(e){document.getElementById('view').innerHTML='<div class="panel err"><h2 class="t" style="font-size:24px">Even geen verbinding</h2><p>De gegevens van de reis konden niet geladen worden. Heb je de app al eens met internet geopend, dan werkt hij ook offline; anders heb je even bereik nodig.</p><button type="button" onclick="location.reload()">Opnieuw proberen</button></div>';return}
   sky();skyWalk();show();addEventListener('hashchange',show);
   const mb=document.getElementById('mbtn'),mn=document.querySelector('main');
   const menu=o=>{mn.classList.toggle('open',o);mb.setAttribute('aria-expanded',o);document.getElementById('mlab').textContent=o?'Sluiten':'Menu';document.body.style.overflow=o?'hidden':'';if(o)document.querySelector('#tree [aria-current]')?.focus();else if(document.activeElement?.closest('#tree'))mb.focus()};
