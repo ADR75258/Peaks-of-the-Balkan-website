@@ -50,7 +50,7 @@ h3{font-size:20px;margin:30px 0 10px;font-weight:800}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
 .panel{border:1px solid var(--line);border-radius:10px;background:var(--card);padding:14px 16px}
 .map{height:300px}.prof{height:220px}
-.topo{height:clamp(420px,72vh,720px);touch-action:none;cursor:grab;border-radius:8px;overflow:hidden;background:#e9e4d6}.topo.drag{cursor:grabbing}
+.topo{height:auto;max-height:clamp(420px,72vh,720px);touch-action:none;cursor:grab;border-radius:8px;overflow:hidden;background:#e9e4d6}.topo.drag{cursor:grabbing}
 .topo text{font:700 13px Overpass,sans-serif;fill:#1d1d1b;paint-order:stroke;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 .mapbar .sw{display:inline-block;width:18px;height:4px;border-radius:2px}
 .topo{position:relative}.topo text.plc{font-weight:500;fill:#333}.topo text.lake{fill:#1f5f99;font-style:italic;font-weight:600}
@@ -94,7 +94,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .steps b{font-size:18px}
 .big{font-weight:800;font-size:clamp(24px,3vw,32px);line-height:1.15;border-left:6px solid var(--red);padding-left:14px;margin:8px 0 20px;max-width:30ch}
 .note{font-size:14px;color:var(--mut)}
-.kaart{height:clamp(380px,60vh,600px);touch-action:none;cursor:grab;background:color-mix(in srgb,var(--pine2) 55%,var(--bg));border-radius:10px}
+.kaart{height:auto;max-height:clamp(380px,60vh,600px);touch-action:none;cursor:grab;background:color-mix(in srgb,var(--pine2) 55%,var(--bg));border-radius:10px}
 .kaart{background:#dfe8cf}.kaart.drag{cursor:grabbing}.kaart,.topo,.kaart svg,.topo svg{overflow:hidden}
 .mapbar{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:10px 0}
 .mapbar button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Overpass,sans-serif;cursor:pointer}
@@ -268,6 +268,7 @@ function permit(i){
 let on=new Set([0,1,2]),showGh=true;
 function topo(i){
   const T=i.topo,el=document.getElementById('topo'),s=el.querySelector('svg'),src=i.map+'/'+T.file,n0=256*2**T.z;
+  el.style.aspectRatio=T.w+'/'+T.h; // box follows the image, so phones get no empty band
   const P=(la,lo)=>{const r=la*Math.PI/180;return[((lo+180)/360*n0-T.x0)*T.s,((1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*n0-T.y0)*T.s]};
   const lines=i.varianten.map(v=>v.punten.map(q=>P(q[0],q[1]).map(c=>c.toFixed(1)).join(',')).join(' '));
   const gh=[];i.overnachtingen.forEach(o=>(o.online||[]).forEach(h=>{if(h.lat!=null)gh.push({...h,plaats:o.plaats,xy:P(h.lat,h.lon)})}));
@@ -411,6 +412,7 @@ function kaart(){
   const el=document.getElementById('kaart'),s=el.querySelector('svg'),P=places();let la0=90,la1=-90,lo0=180,lo1=-180;
   DIRS.slice(0,6).forEach(d=>info[d].varianten.forEach(v=>v.punten.forEach(q=>{la0=Math.min(la0,q[0]);la1=Math.max(la1,q[0]);lo0=Math.min(lo0,q[1]);lo1=Math.max(lo1,q[1])})));
   const k=Math.cos((la0+la1)/2*Math.PI/180),fit=()=>({x:(lo0+lo1)/2*k,y:-(la0+la1)/2,z:0});mv=mv||fit();
+  el.style.aspectRatio=((lo1-lo0)*k).toFixed(4)+'/'+(la1-la0).toFixed(4);
   const draw=()=>{const W=s.clientWidth,H=s.clientHeight;if(!W)return;const base=Math.min((W-60)/((lo1-lo0)*k),(H-60)/(la1-la0)),sc=base*2**mv.z;
     const X=lon=>W/2+(lon*k-mv.x)*sc,Y=lat=>H/2+(-lat-mv.y)*sc,pan=document.getElementById('vPan')?.checked,nood=document.getElementById('vNood')?.checked;let g='';
     [['ALBANIË',42.43,20.02],['KOSOVO',42.67,20.2],['MONTENEGRO',42.6,19.86]].forEach(c=>g+=`<text x="${X(c[2])}" y="${Y(c[1])}" text-anchor="middle" style="font-size:13px;letter-spacing:.2em;opacity:.45">${c[0]}</text>`);
