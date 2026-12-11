@@ -3,7 +3,6 @@ import os, sys, shutil, json, hashlib, re
 from PIL import Image
 A, O = sys.argv[1], sys.argv[2]
 shutil.rmtree(O, ignore_errors=True); shutil.copytree(A, O)
-open(f'{O}/netlify.toml', 'w').write('[build]\n  publish = "."\n')  # static site, no build step
 LOGO = Image.open(f'{A}/logo.png').convert('RGBA')
 def icon(n, pad):  # the hexagon logo on white; pad = extra margin for maskable icons
     im = Image.new('RGB', (n, n), (255, 255, 255)); k = n - 2*pad

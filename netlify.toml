@@ -1,4 +1,0 @@
-# Netlify bouwt bij elke push naar main: site/ -> dist/ (PWA: manifest, iconen, service worker, noindex)
-[build]
-  command = "python3 scripts/mksite.py site dist"
-  publish = "dist"
