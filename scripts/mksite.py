@@ -15,12 +15,14 @@ json.dump({'name': 'Peaks of the Balkans 2027', 'short_name': 'Peaks', 'lang': '
 files = sorted(os.path.relpath(os.path.join(r, f), O) for r, _, fs in os.walk(O) for f in fs)
 ver = hashlib.sha256(b''.join(open(os.path.join(O, f), 'rb').read() for f in files)).hexdigest()[:12]
 open(f'{O}/sw.js', 'w').write(f"""// Offline cache: every file of the site is stored on install; a new version replaces the old cache.
-const C='pob-{ver}',FILES={json.dumps(['./'] + files)};
+// Map tiles you viewed stay in their own cache across versions, so the maps also work offline in the mountains.
+const C='pob-{ver}',TC='pob-tiles',FILES={json.dumps(['./'] + files)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C&&k!==TC).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
   if(u.origin===location.origin)e.respondWith(caches.match(r,{{ignoreSearch:true}}).then(h=>h||fetch(r)));
-  else if(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(n=>{{c.put(r,n.clone());return n}}))));}});
+  else if(/fonts\\.(googleapis|gstatic)\\.com$/.test(u.hostname))e.respondWith(caches.open(C).then(c=>c.match(r).then(h=>h||fetch(r).then(n=>{{c.put(r,n.clone());return n}}))));
+  else if(/(^|\\.)tile\\.(openstreetmap|opentopomap)\\.org$/.test(u.hostname))e.respondWith(caches.open(TC).then(c=>c.match(r).then(h=>h||fetch(r).then(n=>{{if(n.ok)c.put(r,n.clone());return n}}))));}});
 """)
 p = f'{O}/index.html'; s = open(p).read()
 head = ('<meta name="robots" content="noindex"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#111111">'
