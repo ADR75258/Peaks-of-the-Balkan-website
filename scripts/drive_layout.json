@@ -15,13 +15,13 @@
  "files": {
   "paklijst.xlsx": "1drNxjnR_OFvGdDjE2Rcr8wGd3-HE5g2m",
   "border-permit-doc": "119kQCxNMhObp48lpz6_DC2LuQo9BQPYQV1jSFyNI_dM",
-  "reisplan-doc": "1h0yFNpiFydhGtHqjlVfdF-w5TyOl36HLJQEFCM9pNPk",
+  "reisplan-doc": "1u5PN9VuUB97JKerLlLLrvv-TaSx5KrOOD7wZD127A98",
   "etappe-1-doc": "1UQZC57fAPoEFo9PQmGotOyFohwZo76UBYvZJ6QDIxPY",
   "etappe-2-doc": "1-3VTwZwokDq_LFEYnZHzlVAQCuIwo_IkDSS83oYNH4M",
   "etappe-3-doc": "14GHxNKNOL7sPYRXpSObr-aaKSwnWUZLkFcYIxzHqjQE",
   "etappe-4-doc": "1rnApPNqP-md6z004YNVwmwzEjx5P0y0HlC64xbgi-M0",
   "etappe-5-doc": "1PasVAvBt761_Z0FpsySCXwvvgrADC-qyCgi4XzkzyCM",
-  "etappe-6-doc": "1dx48OsJEjTwYcZ6EYgTlNNtazHWUxYClPDHL7LKzes0",
+  "etappe-6-doc": "1XEdUGRBXJnHFDIzM8p_kO28ThLrjsrvyZ2K2-QS2JpI",
   "trainingsplan.xlsx": "14J3ZmpDcOqZvRTSMRmSD_g7ChpnLrD1d"
  },
  "note": "GPX ids in drive_ids.json (moved into etappe folders). Regenerate docs/xlsx with mkdrive.py <artifact dir> <out dir>; connector can't overwrite file content, so replace = create new + trash old, then update ids here."
