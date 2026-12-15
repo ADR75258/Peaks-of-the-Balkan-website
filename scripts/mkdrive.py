@@ -10,13 +10,12 @@ def page(t, body): return f'<html><head><meta charset="utf-8"><title>{e(t)}</tit
 for d in sorted(os.listdir(A)):
     if not d.startswith('etappe-'): continue
     i = json.load(open(f'{A}/{d}/info.json'))
-    b = f'<p><b>{e(i["datum"])} · {e(i["land"])}</b><br>Officieel: {e(i["gepubliceerd"])}</p><p>{e(i["intro"])}</p><h2>GPX-varianten</h2><ul>'
+    b = f'<p><b>{e(i["datum"])} · {e(i["land"])}</b><br>Officiële GPX: {e(i["gepubliceerd"])}</p><p>{e(i["intro"])}</p><h2>GPX-varianten</h2><ul>'
     b += ''.join(f'<li><a href="{e(v["drive"])}">{e(v["naam"])}</a>: {e(v["anders"])} · asfalt {e(v["asfalt"])}</li>' for v in i['varianten']) + '</ul>'
     for k, t in (('zien', 'Wat je ziet'), ('nietMissen', 'Niet missen'), ('opletten', 'Opletten')): b += f'<h2>{t}</h2>' + ul(i[k])
     b += '<h2>Overnachting</h2>'
     for o in i['overnachtingen']:
-        b += f'<h3>{e(o["nacht"])} · {e(o["plaats"])}</h3><p>Opties: {e(", ".join(o["opties"]))}<br>Kamers: {e(o["kamers"])}<br>Prijs: {e(o["prijs"])}<br>Boeken: {e(o["boeken"])}</p>'
-        if o.get('online'): b += '<ul>' + ''.join(f'<li><a href="{e(h["link"])}">{e(h["naam"])}</a> ({e(h["bron"])}, score {e(h["score"])}){" · " + e(h["extra"]) if h.get("extra") else ""}</li>' for h in o['online']) + '</ul>'
+        b += f'<h3>{e(o["nacht"])} · {e(o["naam"])} ({e(o["plaats"])}) – geboekt</h3><p>{e(o["info"])}' + (f'<br>Contact: {e(o["contact"])}' if o.get('contact') else '') + f'<br><a href="{e(o["link"])}">{e(o["bron"])}</a></p>'
     open(f'{O}/etappe-{i["nr"]}.html', 'w').write(page(f'Etappe {i["nr"]} · {i["titel"]}', b))
 p = json.load(open(f'{A}/border-permit/info.json'))
 b = f'<p>{e(p["intro"])}</p><p><b>{e(p["deadline"])}</b></p><h2>Links</h2>' + ''.join(f'<h3>{e(l["soort"])}: <a href="{e(l["url"])}">{e(l["naam"])}</a></h3><p>{e(l["tekst"])}</p>' for l in p['links'])
