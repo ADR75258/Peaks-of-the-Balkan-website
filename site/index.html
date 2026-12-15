@@ -247,7 +247,7 @@ function vervoer(i){
   <h3>Geboekte vluchten</h3><div class="scroll"><table class="stack"><thead><tr><th>Datum</th><th>Route</th><th>Vertrek – aankomst</th></tr></thead><tbody>${i.vluchten.map(f=>`<tr><td data-l="Datum"><b>${esc(f[0])}</b></td><td data-l="Route">${esc(f[1])}</td><td data-l="Uren">${esc(f[2])}</td></tr>`).join('')}</tbody></table></div>
   <h3>Heenreis: luchthaven Tirana – Valbona</h3><ol class="steps">${i.heen.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
   <h3>Terugreis</h3><ol class="steps">${i.terug.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
-  <div style="margin-top:24px"><div><h3 style="margin-top:0">Kosten en te doen</h3><div class="panel"><table><tbody>${i.kosten.map(k=>`<tr><td>${esc(k[0])}</td><td class="n">${esc(k[1])}</td></tr>`).join('')}</tbody></table><ul style="margin:12px 0 0;padding-left:1.1em">${i.todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`;
+  <div style="margin-top:24px"><div><h3 style="margin-top:0">Kosten</h3><div class="panel"><table><tbody>${i.kosten.map(k=>`<tr><td>${esc(k[0])}</td><td class="n">${esc(k[1])}</td></tr>`).join('')}</tbody></table></div></div></div>`;
 }
 // Month calendar of the weekly plan. Days are placed on a fixed pattern: Mon strength, Tue cardio, Wed strength (if 2×), Thu cardio, Sat (and Sun) hike.
 function cal(i){
