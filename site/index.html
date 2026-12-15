@@ -126,7 +126,7 @@ td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .gpin{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#2565c7;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
 .gpin.on{background:#0b2f6b}
 .ok{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px;background:#23794a;color:#fff}
-.tbc{display:inline-block;font-size:13px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:1px 8px;margin-left:6px;color:var(--mut);vertical-align:2px}.gpxrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.gpxrow .gpx:first-child{background:#e41e20;border-color:#e41e20;color:#fff}.gpxrow .gpx:first-child:hover{background:#b8171a}.gpx small{font-weight:500;margin-left:6px;opacity:.85}.jump{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 0;padding:0;list-style:none;font-weight:600}.jump a{display:inline-flex;align-items:center;min-height:44px}.trip{display:block;text-decoration:none;background:var(--solid);color:var(--on);border-radius:10px;padding:10px 16px;margin:0 0 18px;font-weight:800;min-height:44px}.trip small{display:block;font-weight:600;opacity:.8}.err button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.steps b::first-letter{text-transform:uppercase}.dir small{display:block;font-weight:500;font-size:13px;opacity:.75}.dir span{display:block}
+.gpxrow{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}.gpxrow .gpx:first-child{background:#e41e20;border-color:#e41e20;color:#fff}.gpxrow .gpx:first-child:hover{background:#b8171a}.gpx small{font-weight:500;margin-left:6px;opacity:.85}.jump{display:flex;flex-wrap:wrap;gap:0 18px;margin:4px 0 0;padding:0;list-style:none;font-weight:600}.jump a{display:inline-flex;align-items:center;min-height:44px}.trip{display:block;text-decoration:none;background:var(--solid);color:var(--on);border-radius:10px;padding:10px 16px;margin:0 0 18px;font-weight:800;min-height:44px}.trip small{display:block;font-weight:600;opacity:.8}.err button{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}.steps b::first-letter{text-transform:uppercase}.dir small{display:block;font-weight:500;font-size:13px;opacity:.75}.dir span{display:block}
 .src{font-size:12px;border-radius:4px;padding:1px 6px;white-space:nowrap;background:var(--pine2)}
 footer{font-size:13px;color:var(--mut)}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}.pin:focus-visible{outline:none}.pin:focus-visible :is(path,circle:first-of-type){stroke:var(--red);stroke-width:4px}.hitc{fill:transparent}
@@ -152,7 +152,7 @@ i.w{background:var(--red);color:#fff}i.c{background:var(--solid);color:var(--on)
 <a class="skip" href="#view">Naar de inhoud</a>
 <header class="band"><div class="wrap">
 <h1><a class="logo" href="#"><img src="logo.png" alt="Logo 13e editie, naar home"></a>Peaks of the Balkans</h1>
-<p class="sub">2–10 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
+<p class="sub">2–9 september 2027 · luchthaven Tirana → Valbona → Vusanje · 6 etappes door Albanië, Kosovo en Montenegro</p>
 </div></header>
 <div class="sky"><div class="fig" id="sky"><svg aria-label="Hoogteprofiel van de zes officiële etappes"></svg></div></div>
 <div class="band"><main class="wrap">
@@ -224,8 +224,6 @@ function routes(i){
     return g+vs.slice().reverse().map(x=>`<polyline points="${x.t.p.map(q=>X(q[3]).toFixed(1)+','+Y(q[2]).toFixed(1)).join(' ')}" fill="none" stroke="${COL[x.v.naam]}" stroke-width="2.5" stroke-dasharray="${DASH[x.v.naam]}"/>`).join('')});
 }
 const stay=o=>`<div class="panel"><b>${esc(o.naam)}</b><span class="ok">Geboekt</span><div class="note">${esc(o.plaats)} · ${esc(o.nacht)}</div><p>${esc(o.info)}</p>${o.contact?`<p class="note">Contact: ${tel(o.contact)}</p>`:''}<p>${o.score?`<span class="note">Score ${esc(o.score)} · </span>`:''}<a href="${esc(o.link)}" target="_blank" rel="noopener">${esc(o.bron)} ↗</a></p></div>`;
-const opt=o=>`<div class="panel"><b>${esc(o.plaats)}</b> <span class="note">· ${esc(o.nacht)}</span><span class="tbc">Nog niet bevestigd</span><dl><dt>Lokaal</dt><dd>${o.opties.map(esc).join(', ')}</dd><dt>Kamers</dt><dd>${esc(o.kamers)}</dd><dt>Prijs p.p.</dt><dd>${esc(o.prijs)}</dd><dt>Boeken</dt><dd>${esc(o.boeken)}</dd></dl></div>`;
-const online=o=>!o.online?'':!o.online.length?`<p class="note">Op Booking.com en Tripadvisor staat in ${esc(o.plaats)} niets. Boek de lokale guesthouses rechtstreeks via WhatsApp of Facebook.</p>`:`<div class="scroll"><table class="stack online"><thead><tr><th>Booking.com en Tripadvisor</th><th>Score (aantal reviews)</th><th>5 kamers, 1 nacht</th><th>Per persoon</th><th>Opmerking</th></tr></thead><tbody>${o.online.map(h=>`<tr><td data-l="Accommodatie"><a href="${esc(h.link)}" target="_blank" rel="noopener">${esc(h.naam)}</a> <span class="src">${esc(h.bron)}</span></td><td data-l="Score">${esc(h.score)}</td><td class="n" data-l="5 kamers">${h.groep?'€'+nl(h.groep):'–'}</td><td class="n" data-l="Per persoon">${h.groep?'€'+nl(Math.round(h.groep/10)):'–'}</td><td data-l="Opmerking">${esc(h.extra)}</td></tr>`).join('')}</tbody></table></div><p class="note">Prijs voor 5 kamers voor 10 personen, één nacht op ${esc(o.online_datum.split('-').reverse().join('/'))}, zonder maaltijden tenzij de accommodatie ze aanbiedt. Opgezocht op 5 december 2026; alle Booking-opties hadden toen 5 kamers vrij. Booking-scores op 10, Tripadvisor op 5.</p>`;
 const tel=s=>esc(s).replace(/\+\d[\d ]{7,}\d/g,m=>`<a href="tel:${m.replace(/ /g,'')}">${m}</a>`);
 const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
 const pn=i=>{const k=DIRS.indexOf(i.map),a=info[DIRS[k-1]],b=info[DIRS[k+1]],l=(x,c,w)=>x&&x.nr?`<a class="${c}" href="#${x.map}"><small>${w}</small>${x.nr} · ${esc(x.titel)}</a>`:'';return `<div class="pn">${l(a,'pv','← Vorige etappe')}${l(b,'nx','Volgende etappe →')}</div>`};
@@ -250,7 +248,7 @@ function vervoer(i){
   <h3>Heenreis: luchthaven Tirana – Valbona</h3><ol class="steps">${i.heen.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
   <h3>Directe vluchten</h3><div class="scroll"><table class="stack"><thead><tr><th>Route</th><th>Maatschappij</th><th>Frequentie</th><th>Vertrek – aankomst</th><th>Bron</th></tr></thead><tbody>${i.vluchten.map(f=>`<tr><td data-l="Route"><b>${esc(f[0])}</b></td><td data-l="Maatschappij">${esc(f[1])}</td><td data-l="Frequentie">${esc(f[2])}</td><td data-l="Uren">${esc(f[3])}</td><td data-l="Bron"><a href="${esc(f[4])}" target="_blank" rel="noopener">FlightConnections</a></td></tr>`).join('')}</tbody></table></div>
   <h3>Terugreis</h3><ol class="steps">${i.terug.map(s=>`<li><b class="nw">${esc(s[0])}</b><span>${tel(s[1])}</span></li>`).join('')}</ol>
-  <div class="two" style="margin-top:24px"><div><h3 style="margin-top:0">Nacht in Shkodër</h3><div class="stay">${opt(i.shkoder)}</div></div><div><h3 style="margin-top:0">Kosten en te doen</h3><div class="panel"><table><tbody>${i.kosten.map(k=>`<tr><td>${esc(k[0])}</td><td class="n">${esc(k[1])}</td></tr>`).join('')}</tbody></table><ul style="margin:12px 0 0;padding-left:1.1em">${i.todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>${online(i.shkoder)}`;
+  <div style="margin-top:24px"><div><h3 style="margin-top:0">Kosten en te doen</h3><div class="panel"><table><tbody>${i.kosten.map(k=>`<tr><td>${esc(k[0])}</td><td class="n">${esc(k[1])}</td></tr>`).join('')}</tbody></table><ul style="margin:12px 0 0;padding-left:1.1em">${i.todo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></div>`;
 }
 // Month calendar of the weekly plan. Days are placed on a fixed pattern: Mon strength, Tue cardio, Wed strength (if 2×), Thu cardio, Sat (and Sun) hike.
 function cal(i){
@@ -415,7 +413,7 @@ function animInit(){
 function start(){
   return intro()+`<h2 class="t">Peaks of the Balkans · 13e editie</h2>
   <p class="lead">De Peaks of the Balkans is een wandelroute van ongeveer 190 km door de Prokletije, de "Vervloekte Bergen" op de grens van Albanië, Kosovo en Montenegro. Sinds 2012 verbindt het pad afgelegen herdersdorpen, zomeralmen en passen boven de 2.000 m, met overnachtingen in eenvoudige familieguesthouses. Je steekt meerdere keren een landsgrens over midden in de bergen, met een grensvergunning op zak.</p>
-  <p class="lead">Wij lopen van 2 tot 10 september 2027 zes etappes, van Valbona tot Vusanje: ruim 110 km en ruim 6.000 hoogtemeters, met elke avond een warme maaltijd en een bed in een geboekt guesthouse.</p>
+  <p class="lead">Wij lopen van 2 tot 9 september 2027 zes etappes, van Valbona tot Vusanje: ruim 110 km en ruim 6.000 hoogtemeters, met elke avond een warme maaltijd en een bed in een geboekt guesthouse.</p>
   <div class="cards qk" style="margin:18px 0 8px"><a href="#kaart"><b>Etappes en GPX</b><small>Kaart, routes en bestanden per dag</small></a><a href="#kaart"><b>Waar slapen we</b><small>Overnachtingen per plaats</small></a><a href="#vervoer"><b>Vervoer</b><small>Vluchten en rit naar Valbona</small></a><a href="#paklijst"><b>Paklijst</b><small>Vink af wat in je rugzak zit</small></a></div>
   <div id="skyhere"></div>
   <h3>Beelden van de route</h3>
@@ -449,8 +447,8 @@ function kaart(){
   document.getElementById('zfit').onclick=fit;document.getElementById('vPan').onchange=draw;document.getElementById('vNood').onchange=draw;
 }
 const SKY=document.querySelector('.sky');
-// During the trip (2–10 Sep 2027) a bar on top points to today's or tomorrow's stage
-function trip(){const t=new Date(),d=t.getDate();if(t.getFullYear()!=2027||t.getMonth()!=8||d<2||d>10)return'';
+// During the trip (2–9 Sep 2027) a bar on top points to today's or tomorrow's stage
+function trip(){const t=new Date(),d=t.getDate();if(t.getFullYear()!=2027||t.getMonth()!=8||d<2||d>9)return'';
   const st=n=>info[DIRS[n-3]],a=d>=3&&d<=8?st(d):null,b=d+1>=3&&d+1<=8?st(d+1):null;
   return a?`<a class="trip" href="#${a.map}"><small>Vandaag</small>Etappe ${a.nr} · ${esc(a.titel)}</a>`:b?`<a class="trip" href="#${b.map}"><small>Morgen</small>Etappe ${b.nr} · ${esc(b.titel)}</a>`:''}
 // Reisplan: the day table stays open, the background sections fold away; stage names link to their page
