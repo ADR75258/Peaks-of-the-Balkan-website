@@ -15,7 +15,7 @@ for d in sorted(os.listdir(A)):
     for k, t in (('zien', 'Wat je ziet'), ('nietMissen', 'Niet missen'), ('opletten', 'Opletten')): b += f'<h2>{t}</h2>' + ul(i[k])
     b += '<h2>Overnachting</h2>'
     for o in i['overnachtingen']:
-        b += f'<h3>{e(o["nacht"])} · {e(o["naam"])} ({e(o["plaats"])}) – geboekt</h3><p>{e(o["info"])}' + (f'<br>Contact: {e(o["contact"])}' if o.get('contact') else '') + f'<br><a href="{e(o["link"])}">{e(o["bron"])}</a></p>'
+        b += f'<h3>{e(o["nacht"])} · {e(o["naam"])} ({e(o["plaats"])}) – geboekt</h3><p>{e(o["info"])}' + (f'<br>Contact: {e(o["contact"])}' if o.get('contact') else '') + f'<br><a href="{e(o["link"])}">{e(o["bron"])}</a></p>' + ('<p><b>Kamerverdeling</b></p>' + ul(o['kamers']) if o.get('kamers') else '')
     open(f'{O}/etappe-{i["nr"]}.html', 'w').write(page(f'Etappe {i["nr"]} · {i["titel"]}', b))
 p = json.load(open(f'{A}/border-permit/info.json'))
 b = f'<p>{e(p["intro"])}</p><p><b>{e(p["deadline"])}</b></p><h2>Links</h2>' + ''.join(f'<h3>{e(l["soort"])}: <a href="{e(l["url"])}">{e(l["naam"])}</a></h3><p>{e(l["tekst"])}</p>' for l in p['links'])
